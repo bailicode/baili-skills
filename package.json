@@ -1,0 +1,42 @@
+{
+  "name": "@yezihack/bailicode-skill",
+  "version": "0.1.0",
+  "description": "Baili beginner-friendly full-lifecycle AI coding skill suite (9 baili-* commands: 8 core + 1 helper) with cross-agent installer.",
+  "type": "module",
+  "bin": {
+    "bailicode-skill": "bin/bailicode-skill.mjs"
+  },
+  "files": [
+    "bin/",
+    "skills/",
+    "assets/",
+    "README.md",
+    "README.en.md",
+    "README.ja.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "validate": "node bin/bailicode-skill.mjs validate",
+    "test": "node --test tests/bailicode-skill.test.mjs",
+    "skills:list": "node bin/bailicode-skill.mjs list",
+    "skills:check": "node bin/bailicode-skill.mjs list --json"
+  },
+  "keywords": [
+    "agent-skills",
+    "baili",
+    "bailicode",
+    "coding-workflow",
+    "claude-code",
+    "codex",
+    "cursor",
+    "antigravity",
+    "codebuddy",
+    "workbuddy",
+    "deepseek-harness"
+  ],
+  "author": "百里 (yezihack)",
+  "license": "MIT"
+}

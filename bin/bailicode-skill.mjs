@@ -9,7 +9,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PACKAGE_ROOT = path.resolve(HERE, '..');
 const DEFAULT_SKILLS_DIR = path.join(PACKAGE_ROOT, 'skills');
 
-const EXPECTED_SKILLS = [
+const CORE_SKILLS = [
   'baili',
   'baili-init',
   'baili-scan',
@@ -20,6 +20,18 @@ const EXPECTED_SKILLS = [
   'baili-done',
   'baili-clean',
 ];
+
+const OPTIONAL_SKILLS = [
+  'baili-ux',
+  'baili-taste',
+];
+
+const EXPECTED_SKILLS = [...CORE_SKILLS, ...OPTIONAL_SKILLS];
+const OPTIONAL_SKILL_SET = new Set(OPTIONAL_SKILLS);
+
+function skillTier(id) {
+  return OPTIONAL_SKILL_SET.has(id) ? 'optional' : 'core';
+}
 
 const MAX_SKILL_LINES = 100;
 const MAX_DESCRIPTION_LEN = 1024;
@@ -340,6 +352,7 @@ function discoverSkills(skillsDir = DEFAULT_SKILLS_DIR) {
     skills.push({
       id: entry.name,
       name: fm?.name || entry.name,
+      tier: skillTier(entry.name),
       description: fm?.description || '',
       lines: countLines(raw),
       dir,
@@ -504,10 +517,10 @@ function printHelp() {
   console.log(`bailicode-skill v${VERSION}
 
 用法:
-  bailicode-skill add [options]            # 安装全部 9 个 baili-* 技能（或用 -s 指定子集）
+  bailicode-skill add [options]            # 默认安装核心 9 个 baili-* 技能（-s baili-ux,baili-taste 或 -s "*" 安装扩展）
   bailicode-skill use [options]            # 等价于 add，并在结束后给出上手提示
-  bailicode-skill remove [options]         # 安全卸载 baili-* 技能（不误删其他无关技能）
-  bailicode-skill list [--json]            # 列出全部技能与支持的 Agent 平台
+  bailicode-skill remove [options]         # 安全卸载套件技能（核心 + 可选扩展，不误删其他无关技能）
+  bailicode-skill list [--json]            # 分组列出核心/扩展技能与支持的 Agent 平台
   bailicode-skill agents [--json]          # list 的别名
   bailicode-skill validate [--dir <path>] [--json]
 
@@ -516,7 +529,7 @@ function printHelp() {
       --all             操作本机检测到的所有平台
   -p, --project [dir]   工程级作用域，默认当前目录；可指定目录
   -g, --global          用户级作用域（跨工程可用）
-  -s, --skill <names>   指定技能子集，逗号分隔（默认全部 9 个；"*" 表示全部）
+  -s, --skill <names>   指定技能子集，逗号分隔（默认核心 9 个；"*" 表示核心 + 可选扩展全部）
       --link            使用软链接（Windows 下为 junction）
       --copy            使用文件复制（默认）
   -f, --force           覆盖已存在的同名技能目录
@@ -530,6 +543,9 @@ function printHelp() {
 示例:
   bailicode-skill validate
   bailicode-skill add -a universal -g -f
+  bailicode-skill add -a universal -g -f -s baili-ux
+  bailicode-skill add -a universal -g -f -s baili-taste
+  bailicode-skill add -a universal -g -f -s "*"
   bailicode-skill add --all -g --dry-run
   bailicode-skill add -a universal -p ./my-app -s baili,baili-dodo
   bailicode-skill remove -a universal -p ./my-app
@@ -671,10 +687,18 @@ function selectedAgents(opts) {
   return keys;
 }
 
-function selectedSkills(opts, availableSkills) {
+function selectedSkills(opts, availableSkills, options = {}) {
   const byId = new Map(availableSkills.map((s) => [s.id, s]));
-  if (!opts.skills.length || opts.skills.includes('*')) {
+  const includeOptionalByDefault = options.includeOptionalByDefault ?? false;
+  if (opts.skills.includes('*')) {
     return availableSkills;
+  }
+  if (!opts.skills.length) {
+    if (includeOptionalByDefault) {
+      return availableSkills;
+    }
+    const core = availableSkills.filter((s) => !OPTIONAL_SKILL_SET.has(s.id));
+    return core.length ? core : availableSkills;
   }
   const unique = [...new Set(opts.skills)];
   const unknown = unique.filter((id) => !byId.has(id));
@@ -726,7 +750,7 @@ function install(opts) {
   const available = discoverSkills(DEFAULT_SKILLS_DIR);
   if (!available.length) fail(`找不到任何技能: ${DEFAULT_SKILLS_DIR}`);
 
-  const skills = selectedSkills(opts, available);
+  const skills = selectedSkills(opts, available, { includeOptionalByDefault: false });
   const keys = selectedAgents(opts);
   const destinations = collectDestinations(keys, skills, opts);
   const scope = opts.project ? 'project' : 'global';
@@ -769,12 +793,17 @@ function install(opts) {
   } else {
     console.log(`完成：${changed} 个目标已安装，${skipped} 个目标已跳过。`);
   }
+  if (!opts.skills.length && OPTIONAL_SKILLS.length > 0) {
+    console.log(
+      `提示：另有可选扩展技能 (${OPTIONAL_SKILLS.join(', ')})，可按需使用 -s ${OPTIONAL_SKILLS.join(',')} 或 -s "*" 安装。`,
+    );
+  }
 }
 
 function uninstall(opts) {
   if (opts.project && opts.global) fail('--project 和 --global 不能同时使用');
   const suiteIds = EXPECTED_SKILLS.map((id) => ({ id }));
-  const skills = selectedSkills(opts, suiteIds);
+  const skills = selectedSkills(opts, suiteIds, { includeOptionalByDefault: true });
   const keys = selectedAgents(opts);
   const destinations = collectDestinations(keys, skills, opts);
   const scope = opts.project ? 'project' : 'global';
@@ -813,6 +842,7 @@ function printList(opts) {
   const skills = discoverSkills(DEFAULT_SKILLS_DIR).map((s) => ({
     id: s.id,
     name: s.name,
+    tier: s.tier,
     lines: s.lines,
     description: s.description,
   }));
@@ -833,9 +863,21 @@ function printList(opts) {
     return;
   }
 
-  console.log(`bailicode-skill 套件（共 ${skills.length} 个技能）:`);
-  for (const skill of skills) {
+  const coreSkills = skills.filter((s) => s.tier === 'core');
+  const optionalSkills = skills.filter((s) => s.tier === 'optional');
+
+  console.log(`bailicode-skill 核心工作流（共 ${coreSkills.length} 个技能，add 默认安装）:`);
+  for (const skill of coreSkills) {
     console.log(`  /${skill.id.padEnd(14)} (${skill.lines} 行)`);
+  }
+
+  if (optionalSkills.length) {
+    console.log(
+      `\n可选扩展技能（共 ${optionalSkills.length} 个，按需用 -s <name> 或 -s "*" 安装）:`,
+    );
+    for (const skill of optionalSkills) {
+      console.log(`  /${skill.id.padEnd(14)} (${skill.lines} 行)`);
+    }
   }
 
   console.log('\n支持的 Agent 平台:');

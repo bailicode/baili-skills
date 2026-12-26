@@ -1,7 +1,7 @@
 {
   "name": "@yezihack/bailicode-skill",
   "version": "0.1.0",
-  "description": "Baili beginner-friendly full-lifecycle AI coding skill suite (9 baili-* commands: 8 core + 1 helper) with cross-agent installer.",
+  "description": "Baili beginner-friendly full-lifecycle AI coding skill suite (9 baili-* core commands: 8 core + 1 helper) + optional domain skills (baili-ux, baili-taste) with cross-agent installer.",
   "type": "module",
   "bin": {
     "bailicode-skill": "bin/bailicode-skill.mjs"

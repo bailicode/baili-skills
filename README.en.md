@@ -29,7 +29,7 @@
 
 - **Simple & memorable**: 9 short commands (8 core + 1 helper) cover new projects, legacy onboarding, doc decluttering, mid-stream additions, bug fixes, and overnight runs — just type `/baili` whenever you forget.
 - **Local & non-invasive**: keeps just 4 plain Markdown files in `.baili/` and hooks cleanly into your existing `CLAUDE.md` or `AGENTS.md`.
-- **Adaptive guardrails & Proof-first reviews**: scales between `light` and `strict` guardrails, demands real runtime Proof, and turns every bug fix into a permanent check.
+- **Adaptive guardrails & Proof-first reviews**: scales between `light` and `strict` guardrails, demands real runtime Proof (when a task or bug fix affects UI/visual output and screenshots are available, attaches a final-state screenshot proving it works or is fixed), and turns every bug fix into a permanent check.
 - **Consensus before code**: whenever the user raises a follow-up question, evaluation request, or concern, answers it first and waits for full alignment before editing code; all confirmations, choices, and next steps are numbered so you only need to reply with a digit (no copying prompts or typing commands).
 - **100% pure Markdown, zero runtime deps**: language-agnostic and works across 23+ AI coding agents out of the box.
 
@@ -53,6 +53,13 @@
 
 > **`/baili-do` vs `/baili-dodo`**: Use `/baili-do` when you want to steer step by step during the day; use `/baili-dodo` when TODOs are approved, guardrails are in place, and you want the agent to run autonomously until morning.
 
+### Optional Extension Skills (On-Demand, Standalone from `.baili/`)
+
+| Command | Purpose | Highlights |
+| :--- | :--- | :--- |
+| `/baili-ux` | **Frontend Interaction Skill**: framework-agnostic interaction, feedback & audit loop | 45° diagonal theme wipe, collapsible parent-child trees, age-tiered long lists with sliding filters & tags, card/row hover rails & inline micro-feedback, IME-safe keyboard/touch (≥44px) a11y & 7 UX principles |
+| `/baili-taste` | **Frontend Visual Taste & Anti-Slop Skill**: zero-memory project analysis, material tokens & visual audit gate | Read-only project analyzer recommending 1 of 8 non-AI-blue material presets, OKLCH custom palette & 18-pair WCAG generator, dark-mode obsidian scrim safety, static + headless browser 1440/390/320 overflow & screenshot audit |
+
 ---
 
 ## Installation
@@ -60,11 +67,16 @@
 ### Option 1: Built-in zero-dependency CLI (23+ platforms including `dsh` & `workbuddy`)
 
 ```bash
-# List all 9 skills and detected local agent platforms
+# List core & optional skills and detected local agent platforms
 node bin/bailicode-skill.mjs list
 
-# Install all 9 skills globally into ~/.agents/skills/
+# Install the 9 core skills globally into ~/.agents/skills/
 node bin/bailicode-skill.mjs add -a universal -g -f
+
+# Install optional extensions baili-ux / baili-taste (or use -s "*" for core + optional)
+node bin/bailicode-skill.mjs add -a universal -g -f -s baili-ux
+node bin/bailicode-skill.mjs add -a universal -g -f -s baili-taste
+node bin/bailicode-skill.mjs add -a universal -g -f -s "*"
 
 # Install to all detected platforms on this machine
 node bin/bailicode-skill.mjs add --all -g -f
@@ -146,7 +158,7 @@ Entry-doc hook is non-invasive: updates existing `CLAUDE.md` in-place, else exis
 
 Review outcomes without reading every line of code — check 3 things:
 1. Are the gate/build checks green?
-2. Is there concrete runtime Proof (outputs, assertions, or screenshots)?
+2. Is there concrete runtime Proof (after completing a task or fix, a final-state screenshot is preferred whenever UI/visual output is verifiable and screenshots are available; otherwise real outputs/assertions with the reason noted)?
 3. Did bug fixes leave a permanent guardrail, and are overnight assumptions recorded in `.baili/DECISIONS.md`?
 
 ---
@@ -154,7 +166,7 @@ Review outcomes without reading every line of code — check 3 things:
 ## Validation & Tests
 
 ```bash
-npm run validate    # Check frontmatter, <=100 lines, local links, canonical .baili/ names
+npm run validate    # Check all 11 skills (9 core + 2 optional): frontmatter, <=100 lines, local links, .baili/ names
 npm test            # Run zero-dependency node:test suite
 npm run skills:list # Inspect skills and detected agents
 ```

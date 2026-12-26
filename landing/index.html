@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>baili-skills · 让 AI 编程有章法，让全流程开发更简单</title>
+  <meta name="description" content="bailicode/baili-skills — AI Development Workflows, Made Simple. 纯 Markdown、零运行依赖的 9 命令 AI 编程工作流套件与可选前端交互规范 baili-ux，支持 23+ 主流 AI Agent。" />
+  <script>
+    (function () {
+      try {
+        var m = localStorage.getItem('baili-skill-theme');
+        var dark = m === 'dark';
+        var el = document.documentElement;
+        el.classList.toggle('dark', dark);
+        el.style.colorScheme = dark ? 'dark' : 'light';
+        el.style.backgroundColor = dark ? '#0d1114' : '#f7f8f6';
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./fonts/public-sans/font.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#opening" rel="home">
+        <span class="brand-mark" aria-hidden="true">/b</span>
+        <span>baili-skills</span>
+      </a>
+
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#workflow">流程体验</a>
+        <a href="#commands">全部命令</a>
+        <a href="#archive">本地档案</a>
+        <a href="#ux-lab">交互实验</a>
+        <a href="#install">安装生成</a>
+      </nav>
+
+      <div class="header-tools">
+        <button id="open-palette" type="button" class="tool-btn desktop-only" aria-label="打开命令面板">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" />
+            <path d="M16 16l4.2 4.2" />
+          </svg>
+          <span>检索</span>
+          <kbd class="kbd">Ctrl+K</kbd>
+        </button>
+
+        <button id="theme-toggle" type="button" class="tool-btn tool-btn--icon" aria-label="切换明暗主题" title="切换明暗主题（45° 对角斜扫）">
+          <svg id="theme-icon-moon" class="ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.2 14.3A8.5 8.5 0 0 1 9.7 3.8a8.5 8.5 0 1 0 10.5 10.5Z" />
+          </svg>
+          <svg id="theme-icon-sun" class="ico is-hidden" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" />
+            <path d="M12 2.8v2.2M12 19v2.2M4.8 4.8l1.6 1.6M17.6 17.6l1.6 1.6M2.8 12H5M19 12h2.2M4.8 19.2l1.6-1.6M17.6 6.4l1.6-1.6" />
+          </svg>
+        </button>
+
+        <button id="menu-toggle" type="button" class="tool-btn tool-btn--icon menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="展开导航菜单">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer" hidden>
+      <a href="#workflow">流程体验</a>
+      <a href="#commands">全部命令</a>
+      <a href="#archive">本地档案</a>
+      <a href="#guardrails">护栏与验收</a>
+      <a href="#overnight">过夜模拟</a>
+      <a href="#ux-lab">交互实验</a>
+      <a href="#install">安装生成</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Opening (Taste Skill "sentence" composition + live /baili router) -->
+    <section id="opening" class="opening" aria-labelledby="hero-title">
+      <h1 id="hero-title" class="opening-title">
+        忘了命令，就敲 <span class="inline-cmd">/baili</span><br />把项目一路推到上线。
+      </h1>
+
+      <p class="opening-context">
+        让 AI 编程有章法，让全流程开发更简单。纯 Markdown、零运行依赖的 9 命令工作流套件 + 可选前端交互扩展 <code>baili-ux</code>，只在本地维护 4 个档案，适配 23+ 主流 Agent。
+      </p>
+
+      <div class="opening-actions">
+        <button id="hero-copy-prompt" type="button" class="ts-button">一键复制自然语言安装</button>
+        <a class="btn-ghost" href="#install">安装方式与平台选择</a>
+      </div>
+
+      <div class="opening-work">
+        <div class="router-panel" aria-label="模拟体验 /baili 意图路由">
+          <div class="router-bar">
+            <span>试一下 <code>/baili</code></span>
+            <span>模拟体验</span>
+          </div>
+          <div class="router-body">
+            <div id="hero-intent-chips" class="intent-chips" role="group" aria-label="选择你的当前情况"></div>
+            <div class="router-input-row">
+              <span class="mono" style="color: var(--c-brand); font-weight: 700;">/baili</span>
+              <input
+                id="hero-intent-input"
+                type="text"
+                autocomplete="off"
+                placeholder="输入一句话，比如“导出乱码了”或“从零做工具”"
+                aria-label="输入你的开发意图"
+              />
+              <button id="hero-intent-send" type="button" class="btn-sm is-primary">路由</button>
+            </div>
+            <div id="hero-router-reply" class="router-reply" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Interactive Lifecycle Playhead -->
+    <section id="workflow" class="section section--alt" aria-labelledby="workflow-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="workflow-title" class="section-title">五条常见动线，一步一步点着走</h2>
+          <p class="section-lead">
+            不用背术语。选一条路线，点步骤查看每一步的交互节奏、数字快选确认，以及同步更新的本地档案。
+          </p>
+        </div>
+
+        <div class="sliding-tabs" id="route-tabs" role="tablist" aria-label="开发动线">
+          <span class="sliding-indicator" aria-hidden="true"></span>
+        </div>
+
+        <div class="playhead-shell">
+          <div id="playhead-track" class="playhead-track" role="group" aria-label="路线步骤"></div>
+          <div class="playhead-body">
+            <div id="playhead-stage" aria-live="polite"></div>
+            <div class="playhead-files">
+              <h3 class="playhead-files-title">这一步会写入的 <code>.baili/</code> 档案</h3>
+              <div id="playhead-file-list" class="file-dot-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 10-Command Explorer -->
+    <section id="commands" class="section" aria-labelledby="commands-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="commands-title" class="section-title">10 个命令，悬停就能看到反馈与详情</h2>
+          <p class="section-lead">
+            包含 9 个默认安装的套件命令（8 主流程 + 1 辅助），以及 1 个按需安装的前端交互扩展 <code>baili-ux</code>。
+          </p>
+        </div>
+
+        <div class="explorer-controls">
+          <div class="sliding-tabs" id="cmd-filter-tabs" role="tablist" aria-label="按分类筛选命令">
+            <span class="sliding-indicator" aria-hidden="true"></span>
+          </div>
+
+          <label class="search-box">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--c-muted);">
+              <circle cx="11" cy="11" r="6.5" />
+              <path d="M16 16l4.2 4.2" />
+            </svg>
+            <input id="cmd-search" type="search" placeholder="筛选命令、职责或场景（支持中文）" aria-label="筛选命令" />
+            <span id="cmd-count" class="mono tabular" style="font-size: 0.82rem; color: var(--c-muted);">10/10</span>
+          </label>
+        </div>
+
+        <div class="explorer-grid">
+          <div id="cmd-list" class="cmd-list" role="list"></div>
+          <aside id="cmd-specimen" class="cmd-specimen" aria-live="polite"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. .baili/ 4-File Archive Inspector -->
+    <section id="archive" class="section section--alt" aria-labelledby="archive-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="archive-title" class="section-title">项目里只留 4 个本地文件，不侵入你的旧规范</h2>
+          <p class="section-lead">
+            进度、结构地图、任务看板和护栏记录全在 <code>.baili/</code> 目录下的纯 Markdown 文件里（以下内容为示例演示）。
+          </p>
+        </div>
+
+        <div class="archive-grid">
+          <div>
+            <div class="sliding-tabs" id="archive-tabs" role="tablist" aria-label="查看 .baili 文件" style="margin-bottom: 14px;">
+              <span class="sliding-indicator" aria-hidden="true"></span>
+            </div>
+            <div class="archive-viewer">
+              <div class="archive-role-bar">
+                <p id="archive-role" class="archive-role"></p>
+                <button id="archive-copy-btn" type="button" class="btn-sm">复制示例</button>
+              </div>
+              <pre id="archive-content" class="archive-pre"></pre>
+            </div>
+          </div>
+
+          <div class="hook-card">
+            <h3 class="hook-title">无侵入入口挂载模拟</h3>
+            <p class="hook-desc">点选仓库现状，看看入口文件会怎么改：</p>
+            <div id="hook-options" class="hook-options" role="group" aria-label="仓库已有入口文件"></div>
+            <div class="hook-result-head">
+              <div id="hook-result-label" class="hook-result-label"></div>
+              <button id="hook-copy-btn" type="button" class="btn-sm">复制挂载片段</button>
+            </div>
+            <p id="hook-result-detail" class="ux-note-text" style="margin: 0 0 10px;"></p>
+            <pre id="hook-snippet" class="archive-pre" style="border: 1px solid var(--c-border-soft); border-radius: var(--r-sm); padding: 12px;"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Scale-Shift: Guardrails & 30-Second Proof -->
+    <section id="guardrails" class="section" aria-labelledby="guardrails-title">
+      <div class="wrap">
+        <h2 id="guardrails-title" class="guardrail-scale-head">不逐行读代码，只看三件事验收。</h2>
+        <p class="section-lead" style="margin-top: 0;">
+          根据项目体量自动匹配轻量或完整护栏，修完 Bug 必须留下防复发的永久检查。
+        </p>
+
+        <div class="guardrail-split">
+          <div class="guardrail-panel">
+            <div class="sliding-tabs" id="guardrail-tabs" role="tablist" aria-label="护栏档位对比">
+              <span class="sliding-indicator" aria-hidden="true"></span>
+            </div>
+            <p id="guardrail-fit" class="guardrail-fit"></p>
+            <ul id="guardrail-list" class="clean-list"></ul>
+          </div>
+
+          <div class="proof-panel">
+            <div class="proof-head">
+              <h3>30 秒主厨验收清单</h3>
+              <span id="proof-count" class="proof-count tabular">0/3</span>
+            </div>
+            <div id="proof-list"></div>
+            <p id="proof-status" class="ux-note-text" aria-live="polite">点选三项体验 SVG 描边画勾与状态回执。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. /baili-dodo Overnight DAG Simulation -->
+    <section id="overnight" class="section section--alt" aria-labelledby="overnight-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="overnight-title" class="section-title">睡前跑 <code>/baili-dodo</code>，卡点自动隔离</h2>
+          <p class="section-lead">
+            模拟体验 DAG 调度：把 T3 设为“需确认”后点击运行，看它如何标成 <code>[!]</code> 并跳过下游 T4，同时继续完成独立的 T5。
+          </p>
+        </div>
+
+        <div class="dag-shell">
+          <div class="dag-toolbar">
+            <div class="dag-actions">
+              <button id="dag-play" type="button" class="btn-sm is-primary">运行演示</button>
+              <button id="dag-step" type="button" class="btn-sm">单步推进</button>
+              <button id="dag-reset" type="button" class="btn-sm">重置</button>
+            </div>
+
+            <label class="dag-toggle-label">
+              <input id="dag-t3-confirm" type="checkbox" checked />
+              <span>将 T3 标为「需确认」（模拟遇到阻塞）</span>
+            </label>
+          </div>
+
+          <div id="dag-list" class="dag-list"></div>
+          <div id="morning-brief" class="morning-brief" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. baili-ux Live 4-in-1 Interactive Playground -->
+    <section id="ux-lab" class="section" aria-labelledby="ux-lab-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="ux-lab-title" class="section-title">直接上手试 <code>baili-ux</code> 的四组核心交互</h2>
+          <p class="section-lead">
+            每一项都可以亲手点、搜、折叠和切换：来自 <code>skills/baili-ux/</code> 沉淀的真实交互模式（示例数据）。
+          </p>
+        </div>
+
+        <div class="ux-lab-grid">
+          <div class="ux-card">
+            <div class="ux-card-head">
+              <h3>层级树收缩 + 时间分层 + 标签与搜索</h3>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <button id="ux-toggle-all" type="button" class="btn-sm">收起全部子任务</button>
+                <button id="ux-reset-tree" type="button" class="btn-sm">重置示例</button>
+              </div>
+            </div>
+
+            <div class="ux-controls-row">
+              <label class="search-box" style="flex: 1;">
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--c-muted);">
+                  <circle cx="11" cy="11" r="6.5" />
+                  <path d="M16 16l4.2 4.2" />
+                </svg>
+                <input id="ux-search" type="search" placeholder="搜索子任务，比如“SVG”或“热区”（不毁折叠记忆）" aria-label="搜索示例任务" />
+              </label>
+            </div>
+
+            <div id="ux-fresh-bar" class="fresh-bar" aria-label="任务新鲜度占比"></div>
+            <div id="ux-tag-row" class="tag-row" role="group" aria-label="按标签筛选"></div>
+            <div id="ux-tier-list"></div>
+          </div>
+
+          <div class="ux-side-stack">
+            <div class="ux-card">
+              <div class="ux-card-head">
+                <h3>45° 对角主题斜扫</h3>
+              </div>
+              <p class="ux-note-text" style="margin-top: 0;">
+                从离按钮最近的视口角以恒定 45° 斜边擦除旧主题；开启系统“减弱动态效果”或旧浏览器自动瞬切兜底。
+              </p>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px;">
+                <button id="ux-wipe-btn" type="button" class="btn-sm is-primary">从此按钮 45° 斜扫切换</button>
+                <button id="ux-instant-btn" type="button" class="btn-sm">对比：无过渡瞬切</button>
+              </div>
+            </div>
+
+            <div class="ux-card" id="touch-preview-card">
+              <div class="ux-card-head">
+                <h3>悬停竖标、触屏回退与 44px 热区</h3>
+              </div>
+              <p class="ux-note-text" style="margin-top: 0;">
+                悬停下面这行体验 2px 左侧竖标与操作渐显；打开“模拟触屏”可看到隐藏操作自动常显，并标出外扩点击热区。
+              </p>
+              <div class="demo-row" style="margin-top: 12px; border-color: var(--c-border-soft);">
+                <span class="ux-rail" aria-hidden="true"></span>
+                <span style="flex: 1; font-size: 0.92rem; color: var(--c-strong);">示例列表行（悬停或 Tab 聚焦）</span>
+                <button type="button" class="row-copy" id="ux-demo-copy" aria-label="复制示例命令" data-copy="npx -y github:bailicode/baili-skills add -a universal -g -f -s baili-ux">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="8.5" y="8.5" width="11" height="11" rx="2" />
+                    <path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2" />
+                  </svg>
+                </button>
+              </div>
+              <div class="touch-demo-area">
+                <button id="ux-touch-toggle" type="button" class="btn-sm" aria-pressed="false">模拟触屏显露与热区</button>
+                <button type="button" class="hit-demo-btn" aria-label="紧凑视觉按钮示例" title="视觉 30px，外扩热区 44px">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                </button>
+                <span id="ux-touch-label" style="font-size: 0.82rem; color: var(--c-muted);">当前：桌面指针态</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Tiered Install: Natural Language -> Online Commands -> 23-Platform Customizer -->
+    <section id="install" class="section section--alt" aria-labelledby="install-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="install-title" class="section-title">先自然语言一键装，也可复制线上命令安装</h2>
+          <p class="section-lead">
+            来自 <a href="https://github.com/bailicode/baili-skills" target="_blank" rel="noreferrer" style="color: var(--c-brand); text-underline-offset: 3px;">bailicode/baili-skills</a>：核心 9 命令默认安装，<code>baili-ux</code> 按需选装。所有提示词与命令均提供一键复制。
+          </p>
+        </div>
+
+        <!-- Tier 1: Natural Language Install (Primary, Recommended) -->
+        <div class="install-tier install-tier--primary">
+          <div class="install-tier-head">
+            <div>
+              <h3 class="install-tier-title">方式一 · 自然语言安装（推荐，发给 AI 即装）</h3>
+              <p class="install-tier-desc">不用开终端、不用记参数，直接把下面这句话发给 Claude Code、Codex、Cursor、Antigravity 等任意 AI 工具。</p>
+            </div>
+          </div>
+
+          <div id="nl-prompt-variants" class="seg-group" role="group" aria-label="自然语言安装范围" style="margin-bottom: 12px;"></div>
+
+          <div class="code-block code-block--wrap">
+            <code id="nl-prompt-text">请安装这个仓库所有的 skill：https://github.com/bailicode/baili-skills</code>
+            <button id="nl-copy-btn" type="button" class="btn-sm is-primary">一键复制提示词</button>
+          </div>
+        </div>
+
+        <!-- Tier 2: Online Command Install + 23-Platform Customizer -->
+        <div class="install-tier">
+          <div class="install-tier-head">
+            <div>
+              <h3 class="install-tier-title">方式二 · 线上命令安装（免克隆，终端粘贴即用）</h3>
+              <p class="install-tier-desc">不想手动发对话？在终端直接运行在线命令，覆盖 23 个主流 Agent 平台。</p>
+            </div>
+          </div>
+
+          <div class="online-stack">
+            <div class="online-card">
+              <div class="online-card-meta">
+                <strong>skills 通用在线安装</strong>
+                <span>自动拉取 <code>bailicode/baili-skills</code>，终端交互式选择平台与技能。</span>
+              </div>
+              <div class="code-block">
+                <code id="online-skills-cmd">npx -y skills add bailicode/baili-skills</code>
+                <button id="online-skills-copy" type="button" class="btn-sm">复制命令</button>
+              </div>
+            </div>
+
+            <div class="online-card online-card--accent">
+              <div class="online-card-meta">
+                <strong>按平台精确生成安装命令（实时联动下方参数）</strong>
+                <span id="inst-target-path" class="builder-path" style="margin: 0;"></span>
+              </div>
+              <div class="code-block">
+                <code id="inst-command">npx -y github:bailicode/baili-skills add -a universal -g -f</code>
+                <button id="inst-copy-btn" type="button" class="btn-sm is-primary">复制命令</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="customizer-block">
+            <div class="builder-grid">
+              <div>
+                <span class="field-label">运行方式</span>
+                <div id="inst-mode-group" class="seg-group" role="group" aria-label="运行方式">
+                  <button type="button" class="seg-btn is-active" data-mode="npx-gh">线上 npx github:</button>
+                  <button type="button" class="seg-btn" data-mode="cli">本地克隆 CLI</button>
+                </div>
+              </div>
+
+              <div>
+                <label class="field-label" for="inst-agent">目标平台（23 个已验证）</label>
+                <select id="inst-agent" class="builder-select"></select>
+              </div>
+
+              <div>
+                <span class="field-label">安装作用域</span>
+                <div id="inst-scope-group" class="seg-group" role="group" aria-label="安装作用域">
+                  <button type="button" class="seg-btn is-active" data-scope="-g">全局（-g）</button>
+                  <button type="button" class="seg-btn" data-scope="-p .">当前项目（-p .）</button>
+                </div>
+              </div>
+
+              <div>
+                <span class="field-label">安装集合</span>
+                <div id="inst-subset-group" class="seg-group" role="group" aria-label="安装集合">
+                  <button type="button" class="seg-btn is-active" data-subset="core">核心 9 个（默认）</button>
+                  <button type="button" class="seg-btn" data-subset="baili-ux">仅 baili-ux</button>
+                  <button type="button" class="seg-btn" data-subset="all">全部 10 个（-s "*"）</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="inst-flags-row" class="builder-flags">
+              <label class="flag-check">
+                <input id="flag-force" type="checkbox" checked />
+                <span><code>-f</code> 覆盖同名目录</span>
+              </label>
+              <label class="flag-check">
+                <input id="flag-dry-run" type="checkbox" />
+                <span><code>--dry-run</code> 仅预演不写入</span>
+              </label>
+              <label class="flag-check">
+                <input id="flag-link" type="checkbox" />
+                <span><code>--link</code> 使用软链接</span>
+              </label>
+            </div>
+
+            <div id="clone-hint-row" class="clone-hint" hidden>
+              <span>先克隆仓库：</span>
+              <code id="clone-cmd">git clone https://github.com/bailicode/baili-skills &amp;&amp; cd baili-skills</code>
+              <button id="clone-copy-btn" type="button" class="btn-sm">复制克隆命令</button>
+            </div>
+
+            <div id="platform-cloud" class="platform-cloud" aria-label="快速选择 Agent 平台"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Verification, Specs & Credits -->
+    <section id="specs" class="section" aria-labelledby="specs-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="specs-title" class="section-title">纯 Markdown，三行命令自检</h2>
+        </div>
+
+        <div class="specs-grid">
+          <div class="spec-cmds">
+            <div class="spec-cmd-row">
+              <div class="spec-cmd-info">
+                <code>npm run validate</code>
+                <span>校验 10 个技能 ≤100 行、frontmatter 与链接</span>
+              </div>
+              <button type="button" class="btn-sm spec-copy-btn" data-copy="npm run validate">复制</button>
+            </div>
+            <div class="spec-cmd-row">
+              <div class="spec-cmd-info">
+                <code>npm test</code>
+                <span>运行零依赖 node:test 自动化测试</span>
+              </div>
+              <button type="button" class="btn-sm spec-copy-btn" data-copy="npm test">复制</button>
+            </div>
+            <div class="spec-cmd-row">
+              <div class="spec-cmd-info">
+                <code>npm run skills:list</code>
+                <span>分组查看核心/扩展技能与本机 Agent 检测</span>
+              </div>
+              <button type="button" class="btn-sm spec-copy-btn" data-copy="npm run skills:list">复制</button>
+            </div>
+          </div>
+
+          <div class="credits-block">
+            <p>
+              当前版本 <code>v0.1.0</code>，采用 MIT 许可证开源，要求 Node.js ≥ 18（仅用于自带 CLI，技能本体无任何运行依赖）。
+            </p>
+            <p>
+              设计理念借鉴自两个开源技能仓库：
+              <a href="https://github.com/cursor/plugins/tree/main/pstack/skills" target="_blank" rel="noreferrer">cursor/plugins (pstack/skills)</a>（Lauren Tan / @poteto）的护栏与验证优先思想，以及
+              <a href="https://github.com/mattpocock/skills" target="_blank" rel="noreferrer">mattpocock/skills</a>（Matt Pocock）的逐题需求拷问与无侵入接入方式。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>MIT · bailicode/baili-skills · AI Development Workflows, Made Simple.</span>
+      <div class="footer-links">
+        <a href="https://github.com/bailicode/baili-skills" target="_blank" rel="noreferrer">GitHub 仓库</a>
+        <a href="https://github.com/bailicode/baili-skills/blob/main/README.md" target="_blank" rel="noreferrer">中文 README</a>
+        <a href="https://github.com/bailicode/baili-skills/blob/main/README.en.md" target="_blank" rel="noreferrer">English</a>
+        <a href="https://github.com/bailicode/baili-skills/blob/main/README.ja.md" target="_blank" rel="noreferrer">日本語</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Native <dialog> Command Palette (Ctrl/Cmd + K) -->
+  <dialog id="cmd-palette" class="cmd-dialog" aria-label="快捷命令面板">
+    <div class="palette-head">
+      <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--c-muted);">
+        <circle cx="11" cy="11" r="6.5" />
+        <path d="M16 16l4.2 4.2" />
+      </svg>
+      <input id="palette-input" type="search" autocomplete="off" placeholder="跳到章节、搜索命令或切换明暗主题…" aria-label="搜索命令面板" />
+      <kbd class="kbd">Esc</kbd>
+    </div>
+    <div id="palette-list" class="palette-list" role="listbox" aria-label="可用操作"></div>
+    <div class="palette-foot">
+      <span><kbd class="kbd">↑↓</kbd> 选择</span>
+      <span><kbd class="kbd">Enter</kbd> 执行</span>
+      <span><kbd class="kbd">Esc</kbd> 关闭</span>
+    </div>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

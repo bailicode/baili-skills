@@ -2,8 +2,9 @@
 name: baili-done
 description: >-
   Closes out a milestone or project safely: audits remaining TODOs, runs full final
-  Proof verification, refreshes .baili/ archive docs so they stay accurate, outputs
-  a 1-page delivery and handoff summary, and asks for explicit confirmation before
+  Proof verification, refreshes .baili/ archive docs so they stay accurate, audits
+  .gitignore and confirms uncertain ignore candidates with the user, outputs a
+  1-page delivery and handoff summary, and asks for explicit confirmation before
   any Git commit, push, or tag. Use when the user invokes /baili-done or wants to
   verify, wrap up, and hand off completed work ("阶段验收", "收尾", "交付", "总结交接",
   "wrap up milestone").
@@ -30,6 +31,7 @@ description: >-
 对照 [references/closure-checklist.md](./references/closure-checklist.md) 执行完整终验：
 - **`strict` 档位**：跑通一键 `scripts/check`（0 error 0 warning）+ 真实构建产物 + 核心主链路端到端实测。
 - **`light` 档位**：真实构建（如有）+ 完整跑通 `.baili/PROJECT.md` 的「核心闭环」取得最终 Proof。
+- **截图留证**：若项目包含页面/UI/可视化界面且环境具备截图能力，终验时截取核心主链路（及关键已修问题）的最终态截图附入交接摘要（存产物/系统临时目录，不污染仓库 Git）；纯后端/CLI 或无截图环境则注明原因。
 - 若终验抓出新问题，**不带病收尾**——立即报告并建议切 `/baili-fix` 修复后再回来收尾。
 
 ### 3. 同步刷新 `.baili/` 档案（防止文档过期）
@@ -43,10 +45,19 @@ description: >-
 
 按 [references/closure-checklist.md](./references/closure-checklist.md) 交付简洁摘要（核心成果 + 最终 Proof + 新增永久护栏清单 + 遗留项与下次开工第一句建议）。
 
-### 5. 安全 Git 收尾询问（铁律：未经明确确认禁止提交/推送）
+### 5. `.gitignore` 体检与忽略项确认（Git 仓库）
 
-- 若为 Git 仓库，只读执行 `git status --short` 与 `git diff --stat`。
-- 检查是否误包含 `.env`、真实密钥、临时产物或超大二进制。
+- 检查仓库根目录是否已创建 `.gitignore`；读取现有规则（若有）并结合当前目录结构、技术栈与 `git status --short` 扫描未忽略项。
+- 对照 [references/closure-checklist.md](./references/closure-checklist.md) 做双分级判断：
+  - **A 类（明确可忽略）**：依赖与虚拟环境、构建/缓存产物、`.env*` 真实凭证（保留 `.env.example`）、系统/编辑器垃圾、临时目录与过程验证截图。
+  - **B 类（拿不准，必须询问用户定夺）**：本地数据/数据库文件、可能是交付产物的生成目录、团队协作配置（如 `.vscode/`、锁文件、`.baili/`）、自定义或用途不明的目录/大文件，以及**已被 Git 追踪**但疑似应忽略的文件。
+- 若 `.gitignore` 已存在且无新增 A/B 候选项，一句话汇报「`.gitignore` 已就绪」直接进入第 6 步。
+- 凡需新建/补充 `.gitignore` 或存在任意 B 类拿不准项时，按 `#1` `#2` 编号说明“忽略 vs 保留”的影响，用 `1.` `2.` `3.` 数字快选请用户定夺（支持 `1，但保留 #1` 等微调），**绝不擅自替用户决定 B 类项，也绝不擅自执行 `git rm --cached`**；确认后再创建或增量追加（不覆盖原有规则）。
+
+### 6. 安全 Git 收尾询问（铁律：未经明确确认禁止提交/推送）
+
+- 第 5 步 `.gitignore` 处理完成后，若为 Git 仓库，只读执行 `git status --short` 与 `git diff --stat`。
+- 检查是否误包含 `.env`、真实密钥、临时产物、未清理的临时验证截图或超大二进制。
 - 给出建议的 commit message，以数字序号请用户拍板（**提示回复数字即可**，无需复制命令）：
   1. 仅收尾验收，暂不提交
   2. 本地 `git add` + `git commit`（不推送）`(推荐)`
@@ -57,4 +68,4 @@ description: >-
 
 ## 参考资料
 
-- 终验清单、1 页交接模板与安全 Git 判定表：[references/closure-checklist.md](./references/closure-checklist.md)
+- 终验清单、1 页交接模板、`.gitignore` 体检分级表与安全 Git 判定表：[references/closure-checklist.md](./references/closure-checklist.md)

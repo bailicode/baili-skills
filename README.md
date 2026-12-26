@@ -29,7 +29,7 @@
 
 - **极简好记**：9 个短命令（8 主流程 + 1 辅助）覆盖新项目、老项目二开、文档去噪、中途插单、修 Bug 与过夜连跑，忘了命令直接敲 `/baili`。
 - **纯本地零侵入**：只在项目根目录维护 `.baili/` 4 个 Markdown 文件，自动无侵入挂载到 `CLAUDE.md` / `AGENTS.md`。
-- **护栏 + 看 Proof 验收**：按项目体量自适应 `light` / `strict` 护栏，交付真实运行 Proof，修 Bug 必留防复发永久检查。
+- **护栏 + 看 Proof 验收**：按项目体量自适应 `light` / `strict` 护栏，交付真实运行 Proof（完成任务或修复问题后，凡涉及 UI/可视化且环境具备截图能力，优先附最终态截图证明已生效/已修复），修 Bug 必留防复发永久检查。
 - **共识优先不动代码**：用户在回复中提出追问、选型评估或疑虑时，优先直接回答并达成完全一致共识后再执行代码改动；所有确认、选型与下一步均以数字序号呈现，回复数字即可拍板（无需复制文字或手敲命令）。
 - **100% 纯 Markdown、零运行依赖**：不绑定编程语言，支持 23+ 主流 AI Coding Agent，装完即用。
 
@@ -52,6 +52,13 @@
 | `/baili-done` | **阶段验收收尾**：全量终验 → 同步档案 → 交接摘要 → **确认后再 Git 提交** | 绝不擅自 commit/push |
 
 > **`/baili-do` 和 `/baili-dodo` 的区别**：白天盯盘、边做边调 → 用 `/baili-do`；TODO 已确认且有验证护栏、想离开电脑让 AI 一路推完 → 用 `/baili-dodo`。
+
+### 可选扩展技能（按需安装，独立于 `.baili/`）
+
+| 命令 | 一句话职责 | 核心能力 |
+| :--- | :--- | :--- |
+| `/baili-ux` | **前端交互工程规范**：框架无关的交互、响应、反馈与走查闭环 | 45° 对角主题斜扫、父子层级树收缩、长列表时间分层/滑动过滤/标签、卡片与列表悬停竖标及就地微回执、中文 IME/键盘/触屏热区（≥44px）与 7 大交互原则自检 |
+| `/baili-taste` | **前端视觉审美与去 AI 味规范**：零记忆项目分析推荐、材质令牌与自动化视觉门禁 | 只读分析当前项目并从 8 套无 AI 蓝材质预设首推 1 套、OKLCH 自定义色盘与 18 组 WCAG 校验生成器、暗色遮罩防发白、静态 + 无头浏览器 1440/390/320 三视口溢出与截图门禁 |
 
 ---
 
@@ -81,8 +88,13 @@ cd bailicode-skill
 # 预览本机检测到的平台与安装路径
 node bin/bailicode-skill.mjs list
 
-# 安装全部 9 个技能到通用全局目录 (~/.agents/skills/)
+# 安装核心 9 个技能到通用全局目录 (~/.agents/skills/)
 node bin/bailicode-skill.mjs add -a universal -g -f
+
+# 按需安装可选扩展技能 baili-ux / baili-taste（或用 -s "*" 安装核心 + 扩展全部）
+node bin/bailicode-skill.mjs add -a universal -g -f -s baili-ux
+node bin/bailicode-skill.mjs add -a universal -g -f -s baili-taste
+node bin/bailicode-skill.mjs add -a universal -g -f -s "*"
 
 # 安装到本机检测到的所有 Agent 平台
 node bin/bailicode-skill.mjs add --all -g -f
@@ -158,7 +170,7 @@ node bin/bailicode-skill.mjs remove -a universal -p ./my-project
 
 每次验收**不用逐行读代码**，只盯 3 件事：
 1. 门禁/构建是不是全绿？
-2. 有没有真实跑起来的 Proof（输出 / 断言 / 截图）？
+2. 有没有真实跑起来的 Proof（完成任务或修复问题后，凡涉及 UI/可视化且环境具备截图能力，优先附最终态截图证明已生效/已修复；无 UI 或无截图能力时附真实输出/断言并说明原因）？
 3. 修 Bug 有没有留下永久防复发护栏？过夜假设有没有写进 `.baili/DECISIONS.md`？
 
 ---
@@ -166,7 +178,7 @@ node bin/bailicode-skill.mjs remove -a universal -p ./my-project
 ## 开发与校验
 
 ```bash
-npm run validate    # 校验全部 9 个技能 frontmatter、<=100 行、相对链接与档案名
+npm run validate    # 校验全部 11 个技能（核心 9 + 扩展 2）frontmatter、<=100 行、相对链接与档案名
 npm test            # 运行零依赖 node:test 自动化测试套件
 npm run skills:list # 查看技能与本机 Agent 平台检测情况
 ```

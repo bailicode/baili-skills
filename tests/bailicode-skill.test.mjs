@@ -10,7 +10,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(HERE, '..');
 const CLI = path.join(REPO_ROOT, 'bin', 'bailicode-skill.mjs');
 
-const EXPECTED_SKILLS = [
+const CORE_SKILLS = [
   'baili',
   'baili-init',
   'baili-scan',
@@ -21,6 +21,13 @@ const EXPECTED_SKILLS = [
   'baili-done',
   'baili-clean',
 ];
+
+const OPTIONAL_SKILLS = [
+  'baili-ux',
+  'baili-taste',
+];
+
+const EXPECTED_SKILLS = [...CORE_SKILLS, ...OPTIONAL_SKILLS];
 
 function runCli(args) {
   return execFileSync(process.execPath, [CLI, ...args], {
@@ -33,7 +40,7 @@ function makeTempDir(prefix) {
   return fs.mkdtempSync(path.join(os.tmpdir(), prefix));
 }
 
-test('validate passes on real skills directory with all 9 expected skills', () => {
+test('validate passes on real skills directory with all 11 expected skills', () => {
   const output = runCli(['validate', '--json']);
   const result = JSON.parse(output);
 
@@ -108,28 +115,33 @@ test('validate rejects invalid fixtures (>100 lines, name mismatch, broken link,
   }
 });
 
-test('list --json returns all 9 skills and expected platforms', () => {
+test('list --json returns all 11 skills with tiers and expected platforms', () => {
   const output = runCli(['list', '--json']);
   const data = JSON.parse(output);
 
-  assert.equal(data.skills.length, 9);
+  assert.equal(data.skills.length, 11);
   assert.deepEqual(
     data.skills.map((s) => s.id).sort(),
     [...EXPECTED_SKILLS].sort(),
   );
+  for (const skill of data.skills) {
+    const expectedTier = OPTIONAL_SKILLS.includes(skill.id) ? 'optional' : 'core';
+    assert.equal(skill.tier, expectedTier, `unexpected tier for ${skill.id}`);
+  }
   const agentIds = data.agents.map((a) => a.id);
   for (const id of ['universal', 'claude-code', 'codex', 'antigravity', 'dsh', 'workbuddy']) {
     assert.ok(agentIds.includes(id), `missing agent ${id}`);
   }
 });
 
-test('add installs all 9 skills and references into project dir', () => {
+test('add installs default core 9 skills and skips optional skills unless requested', () => {
   const tmp = makeTempDir('bailicode-install-');
   try {
     runCli(['add', '--project', tmp, '-a', 'universal']);
     const skillsRoot = path.join(tmp, '.agents', 'skills');
 
-    for (const id of EXPECTED_SKILLS) {
+    assert.deepEqual(fs.readdirSync(skillsRoot).sort(), [...CORE_SKILLS].sort());
+    for (const id of CORE_SKILLS) {
       assert.equal(fs.existsSync(path.join(skillsRoot, id, 'SKILL.md')), true, `missing ${id}`);
       assert.equal(
         fs.existsSync(path.join(skillsRoot, id, 'references')),
@@ -137,8 +149,67 @@ test('add installs all 9 skills and references into project dir', () => {
         `missing references for ${id}`,
       );
     }
+    assert.equal(
+      fs.existsSync(path.join(skillsRoot, 'baili-ux')),
+      false,
+      'optional baili-ux should not be installed by default',
+    );
+    assert.equal(
+      fs.existsSync(path.join(skillsRoot, 'baili-taste')),
+      false,
+      'optional baili-taste should not be installed by default',
+    );
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('add installs optional baili-ux and baili-taste via -s and all 11 via -s *', () => {
+  const tmpSingle = makeTempDir('bailicode-optional-single-');
+  const tmpTaste = makeTempDir('bailicode-optional-taste-');
+  const tmpAll = makeTempDir('bailicode-optional-all-');
+  try {
+    runCli(['add', '--project', tmpSingle, '-a', 'universal', '-s', 'baili-ux']);
+    const singleRoot = path.join(tmpSingle, '.agents', 'skills');
+    assert.deepEqual(fs.readdirSync(singleRoot).sort(), ['baili-ux']);
+    const refsDir = path.join(singleRoot, 'baili-ux', 'references');
+    assert.equal(fs.existsSync(path.join(singleRoot, 'baili-ux', 'SKILL.md')), true);
+    assert.deepEqual(fs.readdirSync(refsDir).sort(), [
+      'accessibility-and-guardrails.md',
+      'cards-and-feedback.md',
+      'hierarchy-and-lists.md',
+      'tokens-and-motion.md',
+    ]);
+
+    runCli(['add', '--project', tmpTaste, '-a', 'universal', '-s', 'baili-taste']);
+    const tasteRoot = path.join(tmpTaste, '.agents', 'skills');
+    assert.deepEqual(fs.readdirSync(tasteRoot).sort(), ['baili-taste']);
+    assert.equal(fs.existsSync(path.join(tasteRoot, 'baili-taste', 'SKILL.md')), true);
+    assert.deepEqual(
+      fs.readdirSync(path.join(tasteRoot, 'baili-taste', 'references')).sort(),
+      [
+        'anti-slop-rules.md',
+        'archetypes.md',
+        'guided-flow.md',
+        'material-worlds.md',
+      ],
+    );
+    assert.deepEqual(
+      fs.readdirSync(path.join(tasteRoot, 'baili-taste', 'scripts')).sort(),
+      [
+        'analyze-project.mjs',
+        'audit-taste.mjs',
+        'generate-tokens.mjs',
+      ],
+    );
+
+    runCli(['add', '--project', tmpAll, '-a', 'universal', '-s', '*']);
+    const allRoot = path.join(tmpAll, '.agents', 'skills');
+    assert.deepEqual(fs.readdirSync(allRoot).sort(), [...EXPECTED_SKILLS].sort());
+  } finally {
+    fs.rmSync(tmpSingle, { recursive: true, force: true });
+    fs.rmSync(tmpTaste, { recursive: true, force: true });
+    fs.rmSync(tmpAll, { recursive: true, force: true });
   }
 });
 
@@ -171,10 +242,10 @@ test('add supports subset -s, dry-run, skip without --force, and overwrite with 
   }
 });
 
-test('remove deletes only suite skills and preserves unrelated sibling skills', () => {
+test('remove deletes suite core and optional skills while preserving unrelated sibling skills', () => {
   const tmp = makeTempDir('bailicode-remove-');
   try {
-    runCli(['add', '--project', tmp, '-a', 'universal']);
+    runCli(['add', '--project', tmp, '-a', 'universal', '-s', '*']);
     const skillsRoot = path.join(tmp, '.agents', 'skills');
     const siblingDir = path.join(skillsRoot, 'baili-portfolio-add');
     const siblingFile = path.join(siblingDir, 'SKILL.md');

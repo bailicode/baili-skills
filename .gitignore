@@ -40,3 +40,4 @@ temp/
 .claude/settings.local.json
 .cursor/rules/*.local.*
 CLAUDE.local.md
+.taste-skill/

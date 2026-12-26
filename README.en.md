@@ -9,7 +9,7 @@
 </p>
 
 <p>
-  <img alt="Version" src="https://img.shields.io/badge/version-v0.1.0-2563eb?style=flat-square" />
+  <img alt="Version" src="https://img.shields.io/badge/version-v0.2.0-2563eb?style=flat-square" />
   <img alt="Commands" src="https://img.shields.io/badge/commands-9%20baili--*%20skills-0d9488?style=flat-square" />
   <img alt="AI Agents" src="https://img.shields.io/badge/agents-23%2B%20supported-7c3aed?style=flat-square" />
   <img alt="Runtime" src="https://img.shields.io/badge/skills-Pure%20Markdown%20%C2%B7%20Zero%20Deps-16a34a?style=flat-square" />
@@ -167,6 +167,7 @@ Review outcomes without reading every line of code — check 3 things:
 
 ```bash
 npm run validate    # Check all 11 skills (9 core + 2 optional): frontmatter, <=100 lines, local links, .baili/ names
+npm run evals:check # Validate the 6 blind behavioral eval scenarios and neutral dir naming
 npm test            # Run zero-dependency node:test suite
 npm run skills:list # Inspect skills and detected agents
 ```

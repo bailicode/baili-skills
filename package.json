@@ -1,6 +1,6 @@
 {
   "name": "@yezihack/bailicode-skill",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Baili beginner-friendly full-lifecycle AI coding skill suite (9 baili-* core commands: 8 core + 1 helper) + optional domain skills (baili-ux, baili-taste) with cross-agent installer.",
   "type": "module",
   "bin": {
@@ -20,6 +20,8 @@
   },
   "scripts": {
     "validate": "node bin/bailicode-skill.mjs validate",
+    "evals:check": "node evals/run-eval.mjs verify-schema",
+    "evals:list": "node evals/run-eval.mjs list",
     "test": "node --test tests/bailicode-skill.test.mjs",
     "skills:list": "node bin/bailicode-skill.mjs list",
     "skills:check": "node bin/bailicode-skill.mjs list --json"

@@ -5,7 +5,7 @@ export const REPO_INFO = {
   slug: 'bailicode/baili-skills',
   taglineZh: '让 AI 编程有章法，让全流程开发更简单。',
   taglineEn: 'AI Development Workflows, Made Simple.',
-  version: '0.1.0',
+  version: '0.2.0',
   license: 'MIT',
   githubUrl: 'https://github.com/bailicode/baili-skills',
   npxSkillsCmd: 'npx -y skills add bailicode/baili-skills',

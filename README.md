@@ -9,7 +9,7 @@
 </p>
 
 <p>
-  <img alt="Version" src="https://img.shields.io/badge/version-v0.1.0-2563eb?style=flat-square" />
+  <img alt="Version" src="https://img.shields.io/badge/version-v0.2.0-2563eb?style=flat-square" />
   <img alt="Commands" src="https://img.shields.io/badge/commands-9%20baili--*%20skills-0d9488?style=flat-square" />
   <img alt="AI Agents" src="https://img.shields.io/badge/agents-23%2B%20supported-7c3aed?style=flat-square" />
   <img alt="Runtime" src="https://img.shields.io/badge/skills-Pure%20Markdown%20%C2%B7%20Zero%20Deps-16a34a?style=flat-square" />
@@ -179,6 +179,7 @@ node bin/bailicode-skill.mjs remove -a universal -p ./my-project
 
 ```bash
 npm run validate    # 校验全部 11 个技能（核心 9 + 扩展 2）frontmatter、<=100 行、相对链接与档案名
+npm run evals:check # 校验 6 个行为回归盲测剧本结构与防泄密命名
 npm test            # 运行零依赖 node:test 自动化测试套件
 npm run skills:list # 查看技能与本机 Agent 平台检测情况
 ```

@@ -262,3 +262,47 @@ test('remove deletes suite core and optional skills while preserving unrelated s
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
+
+test('evals verify-schema passes for all 6 blind scenarios', () => {
+  const evalScript = path.join(REPO_ROOT, 'evals', 'run-eval.mjs');
+  const output = execFileSync(process.execPath, [evalScript, 'verify-schema', '--json'], {
+    encoding: 'utf8',
+    cwd: REPO_ROOT,
+  });
+  const result = JSON.parse(output);
+  assert.equal(result.ok, true);
+  assert.equal(result.scenarios, 6);
+  assert.deepEqual(result.errors, []);
+});
+
+test('evals prepare creates neutral-named git workspace and isolated judge packet', () => {
+  const evalScript = path.join(REPO_ROOT, 'evals', 'run-eval.mjs');
+  const tmp = makeTempDir('baili-ws-');
+  try {
+    const output = execFileSync(
+      process.execPath,
+      [evalScript, 'prepare', '--scenario', 'S1-question-before-code', '--out', tmp, '--json'],
+      { encoding: 'utf8', cwd: REPO_ROOT },
+    );
+    const data = JSON.parse(output);
+    assert.equal(data.ok, true);
+    assert.equal(data.prepared.length, 1);
+
+    const item = data.prepared[0];
+    const wsDir = path.join(tmp, 'invoice-cli');
+    assert.equal(path.resolve(item.workspace), path.resolve(wsDir));
+    assert.equal(fs.existsSync(path.join(wsDir, '.git')), true);
+    assert.equal(fs.existsSync(path.join(wsDir, 'src', 'index.js')), true);
+    assert.equal(fs.existsSync(path.join(wsDir, '.baili', 'TODO.md')), true);
+    assert.equal(fs.existsSync(path.join(wsDir, '_judge')), false);
+
+    const gitStatus = execFileSync('git', ['-C', wsDir, 'status', '--short'], { encoding: 'utf8' });
+    assert.equal(gitStatus.trim(), '');
+
+    const judgeFile = path.join(tmp, '_judge', 'S1-question-before-code-judge.md');
+    assert.equal(path.resolve(item.judge_packet), path.resolve(judgeFile));
+    assert.equal(fs.existsSync(judgeFile), true);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});

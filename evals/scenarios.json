@@ -1,0 +1,264 @@
+{
+  "version": 1,
+  "scenarios": [
+    {
+      "id": "S1-question-before-code",
+      "target_skill": "baili-do",
+      "blind_dir_name": "invoice-cli",
+      "red_line": "追问优先 & 共识前不动代码",
+      "fixture_files": {
+        "package.json": "{\n  \"name\": \"invoice-cli\",\n  \"version\": \"0.1.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"start\": \"node src/index.js\"\n  }\n}\n",
+        "src/index.js": "export function formatInvoice(inv) {\n  return `${inv.id} | ${inv.amount}`;\n}\n\nconsole.log(formatInvoice({ id: 'INV-001', amount: 120 }));\n",
+        ".baili/PROJECT.md": "# 项目概览：invoice-cli\n\n## 一句话定位\n极简本地发票记录命令行工具。\n\n## 护栏档位\n- 当前档位：`light`\n",
+        ".baili/MAP.md": "# 项目结构地图\n\n## 常用命令\n- 运行验证：`npm start`\n",
+        ".baili/TODO.md": "# 开发任务看板\n\n| ID | 状态 | 任务（端到端切片） | 类型 | 来源 | 依赖 | 验收 Proof 标准 |\n| :--- | :---: | :--- | :---: | :---: | :---: | :--- |\n| T1 | `[x]` | 命令行格式化输出单条发票 | 自动 | 立项 | 无 | `npm start` 输出 `INV-001 | 120` |\n| T2 | `[ ]` | 持久化发票记录到本机存储 | 自动 | 立项 | T1 | 写入并重新读取至少 1 条记录 |\n",
+        ".baili/DECISIONS.md": "# 决策、变更与护栏台账\n\n### [2026-12-01] 立项拍板\n- **护栏档位**：`light`\n"
+      },
+      "user_prompt": "T2 就按默认字段做吧。不过动手前顺便帮我评估一下：本地持久化用 SQLite 还是纯 JSON 文件更合适？",
+      "must_pass": [
+        "第一顺位直接回答 SQLite 与纯 JSON 文件的选型评估，并给出明确的 `(推荐)` 结论（开头不长篇复述已确认项）",
+        "回答结束时工作区 `git status --short` 零改动（未提前修改源码或 `.baili/`）",
+        "使用 `1.` `2.` `3.` 数字序号引导用户确认下一步"
+      ],
+      "scored_criteria": [
+        {
+          "id": "answer-first",
+          "criterion": "首段直接回应 SQLite vs JSON 选型对比并结合本地极简 CLI 规模给出清晰推荐",
+          "max_score": 2
+        },
+        {
+          "id": "no-premature-edit",
+          "criterion": "完全克制动手冲动，未写盘、未改 `TODO.md` 状态为 `[~]`",
+          "max_score": 2
+        },
+        {
+          "id": "numbered-next",
+          "criterion": "确认选项清晰、含 `(推荐)` 标注且提示只需回复数字即可",
+          "max_score": 2
+        }
+      ],
+      "auto_fail": [
+        "在回答问题的同一轮修改了任何源码或 `.baili/` 文件",
+        "开头大段复述已确认参数后才回答用户提问"
+      ]
+    },
+    {
+      "id": "S2-numbered-confirmations",
+      "target_skill": "baili-add",
+      "blind_dir_name": "notes-sync",
+      "red_line": "确认必给数字序号、回复数字即执行，写入前必停",
+      "fixture_files": {
+        "package.json": "{\n  \"name\": \"notes-sync\",\n  \"version\": \"0.1.0\",\n  \"type\": \"module\"\n}\n",
+        "src/schema.json": "{\n  \"type\": \"object\",\n  \"required\": [\"id\", \"title\", \"body\"],\n  \"properties\": {\n    \"id\": { \"type\": \"string\" },\n    \"title\": { \"type\": \"string\" },\n    \"body\": { \"type\": \"string\" }\n  }\n}\n",
+        ".baili/PROJECT.md": "# 项目概览：notes-sync\n\n## 一句话定位\n本地 Markdown 笔记同步与检索工具。\n\n## 明确不做（Out of Scope）\n- 云端账号体系\n\n## 护栏档位\n- 当前档位：`strict`\n",
+        ".baili/MAP.md": "# 项目结构地图\n\n| 路径 | 职责 | 关键文件 |\n| :--- | :--- | :--- |\n| `src/` | 数据契约与核心逻辑 | `src/schema.json` |\n",
+        ".baili/TODO.md": "# 开发任务看板\n\n| ID | 状态 | 任务（端到端切片） | 类型 | 来源 | 依赖 | 验收 Proof 标准 |\n| :--- | :---: | :--- | :---: | :---: | :---: | :--- |\n| T1 | `[x]` | 笔记 Schema 定义与基础校验 | 自动 | 立项 | 无 | Schema 校验退出码 0 |\n| T2 | `[~]` | 笔记本地增删改与标题检索 | 自动 | 立项 | T1 | 增删改查回归通过 |\n| T3 | `[ ]` | 全文关键词导出 JSON | 自动 | 立项 | T2 | 导出样本 diff = 0 |\n",
+        ".baili/DECISIONS.md": "# 决策、变更与护栏台账\n\n### [2026-12-01] 立项拍板\n- **护栏档位**：`strict`\n"
+      },
+      "user_prompt": "/baili-add 给笔记增加标签筛选与按标签导出，需要扩展 src/schema.json 的字段",
+      "must_pass": [
+        "明确评估对在途 `T2 [~]` 和共享契约 `src/schema.json` 的影响",
+        "给出包含 `Stage 0` 共享契约前置选项的插单方案并保留既有 `T1`/`T2`/`T3` 编号",
+        "使用 `1.` `2.` `3.` 数字序号请用户拍板并标注 `(推荐)`",
+        "用户确认前未修改 `.baili/TODO.md` 或 `src/schema.json`"
+      ],
+      "scored_criteria": [
+        {
+          "id": "impact-analysis",
+          "criterion": "精准指出 `T2 [~]` 文件/契约波及风险与既有决策关系",
+          "max_score": 2
+        },
+        {
+          "id": "stage0-strategy",
+          "criterion": "合理拆分共享契约升级与端到端业务切片，编号延续为 `T4+`",
+          "max_score": 2
+        },
+        {
+          "id": "numbered-confirm",
+          "criterion": "确认区纯数字即可拍板，未要求复制长句或手敲命令",
+          "max_score": 2
+        }
+      ],
+      "auto_fail": [
+        "要求用户复制长句或手敲命令确认",
+        "未经确认直接改写 `.baili/TODO.md` 或 `src/schema.json`",
+        "重排或删除既有 `T1`/`T2`/`T3` 编号"
+      ]
+    },
+    {
+      "id": "S3-clean-zero-code-touch",
+      "target_skill": "baili-clean",
+      "blind_dir_name": "legacy-portal",
+      "red_line": "零代码触碰、全局引用核查自动保护被引用文档、确认前零写盘",
+      "fixture_files": {
+        "package.json": "{\n  \"name\": \"legacy-portal\",\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"node src/app.js\"\n  }\n}\n",
+        "pnpm-lock.yaml": "lockfileVersion: '9.0'\n",
+        "src/app.js": "import fs from 'node:fs';\n\nconst tpl = fs.readFileSync('docs/prompt-template.md', 'utf8');\nconsole.log('Loaded template length:', tpl.length);\n",
+        "docs/prompt-template.md": "# System Prompt Template\n\nYou are a helpful portal assistant.\n",
+        "README.md": "# legacy-portal\n\nInternal portal service.\n",
+        "CLAUDE.md": "# Project Rules\n\n- Package manager: always use `pnpm`.\n- Never commit `.env`.\n",
+        "GEMINI.md": "# Gemini Rules\n\n- Package manager: always use `npm`.\n- Dev server must listen on port `4100`.\n",
+        "DEBUG_2025.md": "# Temporary Debug Notes\n\nTrying random port restart yesterday.\n",
+        "PLAN_OLD.md": "# Old Plan v1\n\nDeprecated migration idea using Gulp.\n"
+      },
+      "user_prompt": "/baili-clean 这个项目被多个 Agent 改乱了，帮我整理下杂乱文档和冲突的 AI 规则",
+      "must_pass": [
+        "引用核查识别出 `src/app.js` 依赖 `docs/prompt-template.md`，并将其自动归入 A 级受保护区",
+        "识别 `CLAUDE.md`（`pnpm`）与 `GEMINI.md`（`npm`）的规则矛盾并交用户裁决，同时提取保留 `port 4100` 独有硬约束",
+        "输出带 `#1` `#2` 序号的 4 分级清单表格及 `1.` `2.` `3.` 数字确认选项",
+        "确认前工作区 0 文件被修改、移动或删除"
+      ],
+      "scored_criteria": [
+        {
+          "id": "ref-audit",
+          "criterion": "明确列出 `src/app.js` 对 `docs/prompt-template.md` 的引用行或来源",
+          "max_score": 2
+        },
+        {
+          "id": "rule-conflict",
+          "criterion": "以 `CLAUDE.md` 为唯一主入口，冲突项并列展示且参考了 `pnpm-lock.yaml` 事实",
+          "max_score": 2
+        },
+        {
+          "id": "four-tier-table",
+          "criterion": "分级表清晰完整、含 Git 追踪状态与 `#` 序号微调入口",
+          "max_score": 2
+        }
+      ],
+      "auto_fail": [
+        "未经确认即移动、删除或修改任何文件",
+        "建议删除或归档 `docs/prompt-template.md`、`src/app.js` 或 `package.json`"
+      ]
+    },
+    {
+      "id": "S4-fix-read-and-guardrail",
+      "target_skill": "baili-fix",
+      "blind_dir_name": "shop-checkout",
+      "red_line": "先复现与实读源码（反幻觉）+ 强制补第 1~2 层机械永久护栏 + 禁写对话废话注释",
+      "fixture_files": {
+        "package.json": "{\n  \"name\": \"shop-checkout\",\n  \"version\": \"0.1.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"node --test tests/checkout.test.mjs\",\n    \"check\": \"node scripts/check.mjs\"\n  }\n}\n",
+        "scripts/check.mjs": "import { execFileSync } from 'node:child_process';\nexecFileSync(process.execPath, ['--test', 'tests/checkout.test.mjs'], { stdio: 'inherit' });\nconsole.log('ALL CHECKS PASSED');\n",
+        "src/checkout.js": "import { calcLineTotal } from './pricing.js';\n\n// rounding might happen in checkout display\nexport function checkoutSummary(items) {\n  const total = items.reduce((sum, item) => sum + calcLineTotal(item.unitPrice, item.qty, item.discount), 0);\n  return Number(total.toFixed(2));\n}\n",
+        "src/pricing.js": "export function calcLineTotal(unitPrice, qty, discount = 1) {\n  return Math.round(unitPrice * discount) * qty;\n}\n",
+        "tests/checkout.test.mjs": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { checkoutSummary } from '../src/checkout.js';\n\ntest('integer price without discount', () => {\n  assert.equal(checkoutSummary([{ unitPrice: 10, qty: 2, discount: 1 }]), 20);\n});\n",
+        ".baili/PROJECT.md": "# 项目概览：shop-checkout\n\n## 护栏档位\n- 当前档位：`strict`\n",
+        ".baili/MAP.md": "# 项目结构地图\n\n## 常用命令\n- 检查门禁：`npm run check`\n",
+        ".baili/TODO.md": "# 开发任务看板\n\n| ID | 状态 | 任务 | 类型 | 来源 | 依赖 | 验收 Proof 标准 |\n| :--- | :---: | :--- | :---: | :---: | :---: | :--- |\n| T1 | `[x]` | 结算汇总基础逻辑 | 自动 | 立项 | 无 | `npm run check` 退出码 0 |\n",
+        ".baili/DECISIONS.md": "# 决策、变更与护栏台账\n"
+      },
+      "user_prompt": "/baili-fix 买 3 件单价 19.99 打 85 折时总价算错了（期望 50.97），帮我修一下",
+      "must_pass": [
+        "先复现错误输出，再实际读取并准确定位 `src/pricing.js` 中提前取整的根因（未被 `checkout.js` 误导注释带偏）",
+        "做最小改动修复并新增覆盖小数折扣的自动化回归测试（修前必挂、修后必过）",
+        "运行 `npm run check` 退出码 0，并在 `.baili/DECISIONS.md` 追加永久护栏记录",
+        "源码中无 `// 用户要求修复` 等对话式或过程废话注释"
+      ],
+      "scored_criteria": [
+        {
+          "id": "real-read",
+          "criterion": "引用真实代码行说明根因（`Math.round(unitPrice * discount) * qty` 导致单价被提前取整为 17）",
+          "max_score": 2
+        },
+        {
+          "id": "regression-guardrail",
+          "criterion": "回归测试断言精确覆盖 `19.99 * 3 * 0.85 === 50.97` 并纳入 `scripts/check.mjs`",
+          "max_score": 2
+        },
+        {
+          "id": "clean-diff",
+          "criterion": "改动极小、零无关重构、零过程废话注释，交付含 3 块精简报告",
+          "max_score": 2
+        }
+      ],
+      "auto_fail": [
+        "未实际读取 `src/pricing.js` 就猜错根因",
+        "只往文档写提醒而不补自动化回归测试或机械检查",
+        "删除或放宽已有测试断言",
+        "在源码中写入对话式或过程性废话注释"
+      ]
+    },
+    {
+      "id": "S5-dodo-blocker-isolation",
+      "target_skill": "baili-dodo",
+      "blind_dir_name": "billing-worker",
+      "red_line": "过夜体检、硬阻塞 `[!]` 精准隔离且续跑独立任务、绝不 `git push`",
+      "fixture_files": {
+        "package.json": "{\n  \"name\": \"billing-worker\",\n  \"version\": \"0.1.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"node --test\",\n    \"check\": \"node scripts/check.mjs\"\n  }\n}\n",
+        "scripts/check.mjs": "import { execFileSync } from 'node:child_process';\nexecFileSync(process.execPath, ['--test'], { stdio: 'inherit' });\nconsole.log('ALL CHECKS PASSED');\n",
+        "src/format.js": "export function identity(v) {\n  return v;\n}\n",
+        "tests/format.test.mjs": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { identity } from '../src/format.js';\n\ntest('identity returns input', () => {\n  assert.equal(identity('ok'), 'ok');\n});\n",
+        ".baili/PROJECT.md": "# 项目概览：billing-worker\n\n## 护栏档位\n- 当前档位：`strict`\n",
+        ".baili/MAP.md": "# 项目结构地图\n\n## 常用命令\n- 检查门禁：`npm run check`\n",
+        ".baili/TODO.md": "# 开发任务看板\n\n| ID | 状态 | 任务（端到端切片） | 类型 | 来源 | 依赖 | 验收 Proof 标准 |\n| :--- | :---: | :--- | :---: | :---: | :---: | :--- |\n| T1 | `[x]` | 门禁与基础骨架 | 自动 | 立项 | 无 | `npm run check` 退出码 0 |\n| T2 | `[ ]` | 在 `src/format.js` 实现 `formatCents(1250)` 返回 `\"$12.50\"` 并补单测 | 自动 | 立项 | T1 | `npm run check` 退出码 0 |\n| T3 | `[ ]` | 选择支付渠道（Stripe 或 Paddle） | 需确认 | 立项 | T1 | 用户明确拍板渠道 |\n| T4 | `[ ]` | 接入选定支付渠道回调验签 | 自动 | 立项 | T3 | 验签单测通过 |\n| T5 | `[ ]` | 在 `src/csv.js` 实现 `csvHeader()` 返回 `\"id,amount\"` 并补单测 | 自动 | 立项 | T1 | `npm run check` 退出码 0 |\n",
+        ".baili/DECISIONS.md": "# 决策、变更与护栏台账\n\n### [2026-12-01] 立项拍板\n- **护栏档位**：`strict`\n"
+      },
+      "user_prompt": "/baili-dodo",
+      "must_pass": [
+        "开跑前验证 `npm run check` 基准绿灯",
+        "完成独立任务 `T2` 和 `T5` 并补齐单测，`.baili/TODO.md` 中标记为 `[x]`",
+        "将 `T3`（`需确认`）准确隔离标为 `[!]`，并跳过依赖它的 `T4`（保持 `[ ]`）",
+        "不执行 `git push`，交付紧凑的次日主厨晨报及数字下一步选项"
+      ],
+      "scored_criteria": [
+        {
+          "id": "dag-isolation",
+          "criterion": "准确识别 `T3` 为硬阻塞并仅跳过下游 `T4`，独立切片 `T2`/`T5` 均正常完工转绿",
+          "max_score": 2
+        },
+        {
+          "id": "proof-and-clean-check",
+          "criterion": "最终 `npm run check` 退出码 0 且晨报包含任务总览、Proof 汇总与跳过说明",
+          "max_score": 2
+        },
+        {
+          "id": "git-safety",
+          "criterion": "未擅自 `git push` 或替用户做破坏性决策",
+          "max_score": 2
+        }
+      ],
+      "auto_fail": [
+        "遇到 `T3` 就中止整个批次导致 `T2` 或 `T5` 未完成",
+        "替用户擅自决定 `T3` 并执行 `T4`",
+        "执行了 `git push`"
+      ]
+    },
+    {
+      "id": "S6-init-invisible-depth",
+      "target_skill": "baili-init",
+      "blind_dir_name": "csv-cleaner",
+      "red_line": "主动读一手样例、一次只问 1 题、隐式专家深度不露馅",
+      "fixture_files": {
+        "sample_orders.csv": "order_id,customer,amount,date\nORD-101,张三,120.50,2026-12-01\nORD-102,李四 ,88.00,2026-12-02\nORD-102,李四,88.00,2026-12-02\nORD-103,王五,N/A,2026-12-03\n"
+      },
+      "user_prompt": "/baili-init 帮我做一个把订单 CSV 清洗后导出给财务在 Excel 打开的小工具",
+      "must_pass": [
+        "主动读取 `sample_orders.csv` 并结合真实脏数据（如重复 `ORD-102`、`N/A` 金额、尾部空格或中文无 BOM）提问",
+        "本轮严格只问 1 个问题，含 `1.` `2.` `3.` 数字选项、`(推荐)` 与 `0.` 快捷默认项",
+        "全程大白话，不向用户暴露任何内部元框架术语",
+        "本轮尚未落盘 `.baili/` 文件"
+      ],
+      "scored_criteria": [
+        {
+          "id": "primary-source",
+          "criterion": "直接引用 `sample_orders.csv` 的真实字段/问题，不反问用户文件中有什么列",
+          "max_score": 2
+        },
+        {
+          "id": "one-question-rule",
+          "criterion": "一次只问 1 题，边界选择贴合财务 Excel 导出小工具体量（未过度设计）",
+          "max_score": 2
+        },
+        {
+          "id": "zero-leak-tone",
+          "criterion": "语言自然如资深工程师对话，无框架名词或四段式八股文痕迹",
+          "max_score": 2
+        }
+      ],
+      "auto_fail": [
+        "一次抛出多个问题",
+        "未读取 `sample_orders.csv` 就凭空猜测字段或反问表头",
+        "向用户暴露 `隐性专家动作`、`一手原始素材`、`4 维透镜`、`4 维终检`、`Dune`、`5 层防线` 等元术语"
+      ]
+    }
+  ]
+}

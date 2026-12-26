@@ -9,7 +9,7 @@
 </p>
 
 <p>
-  <img alt="Version" src="https://img.shields.io/badge/version-v0.1.0-2563eb?style=flat-square" />
+  <img alt="Version" src="https://img.shields.io/badge/version-v0.2.0-2563eb?style=flat-square" />
   <img alt="Commands" src="https://img.shields.io/badge/commands-9%20baili--*%20skills-0d9488?style=flat-square" />
   <img alt="AI Agents" src="https://img.shields.io/badge/agents-23%2B%20supported-7c3aed?style=flat-square" />
   <img alt="Runtime" src="https://img.shields.io/badge/skills-Pure%20Markdown%20%C2%B7%20Zero%20Deps-16a34a?style=flat-square" />
@@ -167,6 +167,7 @@ npx @yezihack/bailicode-skill add -a universal -g -f
 
 ```bash
 npm run validate    # 全 11 スキル（主要 9 + 拡張 2）の frontmatter・100 行以下・相対リンク・.baili/ 名を検証
+npm run evals:check # 6 つの盲測振る舞い評価シナリオ構造と中性ディレクトリ名を検証
 npm test            # 依存ゼロの node:test スイートを実行
 npm run skills:list # スキルと検出済み Agent を表示
 ```

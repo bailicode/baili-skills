@@ -16,17 +16,32 @@
 
 ---
 
-## 二、`strict` 一键门禁样例（按语言选用）
+## 二、5 层防线优先级（由硬到软）
+
+1. **第 1 层 · 代码库架构与目录约定**（最强）：功能内聚独立目录、单一状态写入者、规范路径比抄近路阻力更低。
+2. **第 2 层 · 静态分析与 CI 门禁**（硬拦截）：强类型、Lint、机械依赖方向检查、高危脚枪禁令。
+3. **第 3 层 · 规则文件 / 自动审查**（软防线）：`CLAUDE.md` / `AGENTS.md`、自动 Review Bot。
+4. **第 4 层 · Skills 工作流**（软防线）：约束流程与验收动作。
+5. **第 5 层 · 文档与风格指南**（最软）：仅靠第 3~5 层代码库迟早腐化；反复踩坑的约束必须下沉至第 1~2 层。
+
+---
+
+## 三、`strict` 一键门禁样例（按语言选用）
 
 ### 1. Node.js / TypeScript (`scripts/check.ps1` 或 `scripts/check.sh`)
 
 ```powershell
 $ErrorActionPreference = "Stop"
-Write-Host "==> [1/3] Typecheck" -ForegroundColor Cyan
+Write-Host "==> [1/4] Boundary & anti-footgun check" -ForegroundColor Cyan
+# 示例：禁止 UI/路由层直接导入底层数据库客户端，禁止新增随意禁用注释
+$bad = Get-ChildItem -Path src/routes,src/components -Recurse -Include *.ts,*.tsx -ErrorAction SilentlyContinue |
+  Select-String -Pattern 'from\s+[''"](better-sqlite3|pg|@prisma/client)[''"]|@ts-ignore|eslint-disable'
+if ($bad) { $bad | ForEach-Object { Write-Host $_ -ForegroundColor Red }; throw "boundary check failed" }
+Write-Host "==> [2/4] Typecheck" -ForegroundColor Cyan
 npm run typecheck; if ($LASTEXITCODE -ne 0) { throw "typecheck failed" }
-Write-Host "==> [2/3] Lint" -ForegroundColor Cyan
+Write-Host "==> [3/4] Lint" -ForegroundColor Cyan
 npm run lint; if ($LASTEXITCODE -ne 0) { throw "lint failed" }
-Write-Host "==> [3/3] Tests" -ForegroundColor Cyan
+Write-Host "==> [4/4] Tests" -ForegroundColor Cyan
 npm test; if ($LASTEXITCODE -ne 0) { throw "tests failed" }
 Write-Host "ALL CHECKS PASSED" -ForegroundColor Green
 ```
@@ -52,14 +67,19 @@ echo "ALL CHECKS PASSED"
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
-echo "==> [1/2] Lint / Static check"
+echo "==> [1/3] Boundary check"
+if grep -rnE '^\s*(from|import)\s+(sqlalchemy|sqlite3|psycopg|app\.db)' app/api/ 2>/dev/null; then
+  echo "ERROR: api layer must not import low-level db/orm internals directly"; exit 1
+fi
+echo "==> [2/3] Lint / Static check"
 ruff check .
-echo "==> [2/2] Tests"
+echo "==> [3/3] Tests"
 pytest -q
 echo "ALL CHECKS PASSED"
 ```
 
-## 三、门禁铁律
+## 四、门禁铁律
 
 1. 任何情况下**禁止**为了跑通门禁而删除已有测试、吞掉异常、或随意添加 `eslint-disable` / `@ts-ignore` / `# noqa`。
 2. `strict` 项目在启动 `/baili-dodo` 过夜连跑前，必须确认一键 `check` 命令可用且当前基准态可通过。
+3. 凡在排查或 Review 中反复口头纠正的约束，优先升级为第 1~2 层机械检查，不长期依赖文档提醒。

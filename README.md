@@ -155,7 +155,7 @@ node bin/bailicode-skill.mjs remove -a universal -p ./my-project
 | 文件 | 存什么 |
 | :--- | :--- |
 | `.baili/PROJECT.md` | 项目定位、核心闭环、明确不做（Out of Scope）、护栏档位、术语词典 |
-| `.baili/MAP.md` | 目录职责表、核心链路、启动/构建/检查命令、已知雷区 |
+| `.baili/MAP.md` | 目录职责表、核心链路、用户视角验证路径（Feature Map）、启动/构建/检查命令、已知雷区 |
 | `.baili/TODO.md` | 纵向切片任务看板（状态 `[ ]`/`[~]`/`[x]`/`[!]`、类型 `自动`/`需确认`、来源、依赖、Proof 标准） |
 | `.baili/DECISIONS.md` | 技术拍板、中途变更、过夜默认假设、修 Bug 沉淀的永久护栏 |
 

@@ -143,7 +143,7 @@ Every project using this suite keeps 4 plain local Markdown files in `.baili/`:
 | File | What it stores |
 | :--- | :--- |
 | `.baili/PROJECT.md` | Vision, core v1 loop, Out of Scope, guardrail tier (`light` / `strict`), glossary |
-| `.baili/MAP.md` | Directory responsibilities, core flows, run/build/check commands, known pitfalls |
+| `.baili/MAP.md` | Directory responsibilities, core flows, user-facing verification paths (Feature Map), run/build/check commands, known pitfalls |
 | `.baili/TODO.md` | Vertical-slice task board (`[ ]`/`[~]`/`[x]`/`[!]`, `自动`/`需确认`, source, deps, Proof criteria) |
 | `.baili/DECISIONS.md` | Technical decisions, mid-stream changes, overnight default assumptions, permanent guardrails |
 

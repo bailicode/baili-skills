@@ -143,7 +143,7 @@ npx @yezihack/bailicode-skill add -a universal -g -f
 | ファイル | 内容 |
 | :--- | :--- |
 | `.baili/PROJECT.md` | 目的、コアフロー、対象外（Out of Scope）、ガードレール段階（`light` / `strict`）、用語集 |
-| `.baili/MAP.md` | ディレクトリ責務表、主要フロー、起動・ビルド・チェックコマンド、既知の注意点 |
+| `.baili/MAP.md` | ディレクトリ責務表、主要フロー、ユーザー視点の検証経路（Feature Map）、起動・ビルド・チェックコマンド、既知の注意点 |
 | `.baili/TODO.md` | 縦切りタスクボード（`[ ]`/`[~]`/`[x]`/`[!]`、`自動`/`需确认`、出典、依存、Proof 基準） |
 | `.baili/DECISIONS.md` | 技術決定、途中変更、夜間実行時の仮決定、バグ修正で追加した恒久ガードレール |
 

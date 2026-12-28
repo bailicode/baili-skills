@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(HERE, '..');
 const SCENARIOS_PATH = path.join(HERE, 'scenarios.json');
-const CLI_PATH = path.join(REPO_ROOT, 'bin', 'bailicode-skill.mjs');
+const CLI_PATH = path.join(REPO_ROOT, 'bin', 'baili-skills.mjs');
 const SKILLS_DIR = path.join(REPO_ROOT, 'skills');
 
 const BLIND_SLUG_RE = /^[a-z0-9-]+$/;

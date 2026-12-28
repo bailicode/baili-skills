@@ -1,8 +1,10 @@
 <div align="center">
 
-<h1>bailicode-skill</h1>
+<h1>baili-skills</h1>
 
-<p><strong>ゼロから公開まで全工程カバー · 初心者でも迷わず使える 9 つの AI 開発コマンドセット（<code>baili-*</code>：主要 8 + 補助 1）</strong></p>
+<p><strong>AI Development Workflows, Made Simple.</strong></p>
+
+<p>ゼロから公開まで全工程カバー · 初心者でも迷わず使える 9 つの AI 開発コマンドセット（<code>baili-*</code>：主要 8 + 補助 1）＋ 2 つの任意拡張スキル</p>
 
 <p>
   <a href="./README.md">中文</a> · <a href="./README.en.md">English</a> · <strong>日本語</strong>
@@ -10,7 +12,7 @@
 
 <p>
   <img alt="Version" src="https://img.shields.io/badge/version-v0.2.0-2563eb?style=flat-square" />
-  <img alt="Commands" src="https://img.shields.io/badge/commands-9%20baili--*%20skills-0d9488?style=flat-square" />
+  <img alt="Commands" src="https://img.shields.io/badge/skills-9%20core%20%2B%202%20optional-0d9488?style=flat-square" />
   <img alt="AI Agents" src="https://img.shields.io/badge/agents-23%2B%20supported-7c3aed?style=flat-square" />
   <img alt="Runtime" src="https://img.shields.io/badge/skills-Pure%20Markdown%20%C2%B7%20Zero%20Deps-16a34a?style=flat-square" />
   <img alt="Node" src="https://img.shields.io/badge/node-%3E%3D%2018-65a30d?style=flat-square&logo=node.js&logoColor=white" />
@@ -18,20 +20,20 @@
 </p>
 
 <p align="center">
-  <img src="./assets/workflow-ja.jpg" alt="bailicode-skill AI 開発コマンドガイド" width="960" />
+  <img src="./assets/workflow-ja.jpg" alt="baili-skills AI 開発コマンドガイド" width="960" />
 </p>
 
 </div>
 
 ---
 
-## bailicode-skill の特徴
+## baili-skills の特徴
 
 - **シンプルで覚えやすい**：9 つの短いコマンド（主要 8 + 補助 1）で新規開発・既存改修・文書整理・仕様追加・バグ修正・夜間自動実行をカバー。迷ったら `/baili` を入力するだけで案内します。
 - **ローカル完結・非破壊連携**：プロジェクトルートに `.baili/` の 4 つの Markdown ファイルを置くだけ。既存の `CLAUDE.md` / `AGENTS.md` を壊さず連携します。
 - **ガードレール＋証跡（Proof）重視**：規模に応じて `light` / `strict` ガードレールを自動調整し、実実行の証跡提出（タスク完了・バグ修正後に UI／可視化結果が検証可能でスクリーンショット環境がある場合は最終状態のスクリーンショット添付を優先）と再発防止策の定着を徹底します。
 - **合意形成を優先してから実装**：ユーザーが追加の質問や技術評価、懸念を示したときは、まずその質問に直接回答し、完全に合意してからコードを変更します；すべての確認・選択・次の操作は番号付きで提示され、数字を返すだけで決定できます（文章のコピーやコマンド手入力は不要）。
-- **100% 純粋な Markdown・依存ゼロ**：言語や技術スタックを問わず、23+ の主要 AI コーディングエージェントですぐに使えます。
+- **純粋な Markdown・外部依存ゼロ**：主要 9 スキルと `baili-ux` は 100% 純粋な Markdown・実行依存ゼロ（内蔵 CLI と `baili-taste` 補助スクリプトも外部依存ゼロの Node.js 18+）。言語や技術スタックを問わず、23+ の主要 AI コーディングエージェントですぐに使えます。
 
 ---
 
@@ -64,39 +66,48 @@
 
 ## インストール
 
-### 方法 1：内蔵 CLI（依存ゼロ、`dsh` / `workbuddy` を含む 23+ プラットフォーム対応）
+### 方法 1：おすすめ（AI エージェントに自然言語で依頼）
 
-```bash
-# 検出されたプラットフォームとインストール先を確認
-node bin/bailicode-skill.mjs list
-
-# 主要 9 スキルをグローバルディレクトリ (~/.agents/skills/) にインストール
-node bin/bailicode-skill.mjs add -a universal -g -f
-
-# オプション拡張スキル baili-ux / baili-taste を追加導入（-s "*" で主要 + 拡張を全導入）
-node bin/bailicode-skill.mjs add -a universal -g -f -s baili-ux
-node bin/bailicode-skill.mjs add -a universal -g -f -s baili-taste
-node bin/bailicode-skill.mjs add -a universal -g -f -s "*"
-
-# 検出されたすべての Agent プラットフォームにインストール
-node bin/bailicode-skill.mjs add --all -g -f
-
-# 特定プロジェクトに一部のスキルのみインストール
-node bin/bailicode-skill.mjs add -a universal -p ./my-project -s baili,baili-init,baili-dodo
-
-# 本スイートのスキルのみ安全にアンインストール（他スキルには影響しません）
-node bin/bailicode-skill.mjs remove -a universal -p ./my-project
+```text
+このリポジトリのすべての skill をインストールしてください：https://github.com/bailicode/baili-skills
 ```
 
 ### 方法 2：npx 経由
 
 ```bash
-npx -y skills add yezihack/bailicode-skill
-# または
-npx @yezihack/bailicode-skill add -a universal -g -f
+npx -y skills add bailicode/baili-skills
+# または GitHub から内蔵 CLI を直接実行（dsh / workbuddy を含む 23+ プラットフォーム対応）
+npx -y github:bailicode/baili-skills add -a universal -g -f
 ```
 
-> CLI 要件：Node.js 18+（外部依存ゼロ）。スキル本体は純粋な Markdown です。
+### 方法 3：リポジトリをクローンして内蔵 CLI を使用（依存ゼロ、`dsh` / `workbuddy` を含む 23+ プラットフォーム対応）
+
+```bash
+git clone https://github.com/bailicode/baili-skills
+cd baili-skills
+
+# 検出されたプラットフォームとインストール先を確認
+node bin/baili-skills.mjs list
+
+# 主要 9 スキルをグローバルディレクトリ (~/.agents/skills/) にインストール
+node bin/baili-skills.mjs add -a universal -g -f
+
+# オプション拡張スキル baili-ux / baili-taste を追加導入（-s "*" で主要 + 拡張を全導入）
+node bin/baili-skills.mjs add -a universal -g -f -s baili-ux
+node bin/baili-skills.mjs add -a universal -g -f -s baili-taste
+node bin/baili-skills.mjs add -a universal -g -f -s "*"
+
+# 検出されたすべての Agent プラットフォームにインストール
+node bin/baili-skills.mjs add --all -g -f
+
+# 特定プロジェクトに一部のスキルのみインストール
+node bin/baili-skills.mjs add -a universal -p ./my-project -s baili,baili-init,baili-dodo
+
+# 本スイートのスキルのみ安全にアンインストール（他スキルには影響しません）
+node bin/baili-skills.mjs remove -a universal -p ./my-project
+```
+
+> CLI 要件：Node.js 18+（外部依存ゼロ）。主要 9 スキルと `baili-ux` は純粋な Markdown で実行依存ゼロ、`baili-taste` は外部依存ゼロの Node.js 18+ スクリプトを同梱（ヘッドレスブラウザによるスクリーンショット監査時のみ任意で Playwright を使用）。
 
 ---
 
@@ -179,8 +190,8 @@ npm run skills:list # スキルと検出済み Agent を表示
 - **[`cursor/plugins` — `pstack/skills`](https://github.com/cursor/plugins/tree/main/pstack/skills)**（Lauren Tan / `@poteto`）：「まず深く設計してから速く進む」ガードレール思想、検証優先のレビュー（*Review Proof, Not Code*）、繰り返すミスを型・Lint・テストなどの構造的チェックへ昇華する仕組み（`/correct` など）、アーキテクチャ先行（`/architect`、`/how`）、および夜間契約（Overnight Contract）の考え方。
 - **[`mattpocock/skills`](https://github.com/mattpocock/skills)**（Matt Pocock）：1 問ずつ要件を掘り下げるヒアリング（`grill-me` / `grill-with-docs`）、非破壊な `CLAUDE.md` / `AGENTS.md` セットアップ（`setup-matt-pocock-skills`）、ドメイン用語集と軽量 ADR、縦切りスライスでのタスク分割（`to-issues`）、および既存コードベースの俯瞰マップ（`zoom-out`）。
 
-`bailicode-skill` は、これらのエッセンスを 9 つの覚えやすいコマンド（主要 8 + 補助 1）とローカルの `.baili/` ディレクトリに統合し、初心者から日常の開発者まで迷わず導入できるようにまとめたものです。
+`baili-skills` は、これらのエッセンスを 9 つの覚えやすいコマンド（主要 8 + 補助 1）とローカルの `.baili/` ディレクトリに統合し、初心者から日常の開発者まで迷わず導入できるようにまとめたものです。
 
 ## License
 
-MIT © 2026 百里 (yezihack). 詳細は [LICENSE](./LICENSE) をご覧ください。
+MIT © 2026 百里 (bailicode). 詳細は [LICENSE](./LICENSE) をご覧ください。

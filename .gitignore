@@ -41,3 +41,6 @@ temp/
 .cursor/rules/*.local.*
 CLAUDE.local.md
 .taste-skill/
+
+# other
+promo/

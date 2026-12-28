@@ -8,7 +8,8 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(HERE, '..');
-const CLI = path.join(REPO_ROOT, 'bin', 'bailicode-skill.mjs');
+const CLI = path.join(REPO_ROOT, 'bin', 'baili-skills.mjs');
+const LEGACY_CLI = path.join(REPO_ROOT, 'bin', 'bailicode-skill.mjs');
 
 const CORE_SKILLS = [
   'baili',
@@ -305,4 +306,90 @@ test('evals prepare creates neutral-named git workspace and isolated judge packe
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
+});
+
+test('repository metadata, READMEs, LICENSE, and CLI output consistently reference bailicode/baili-skills without stale names', () => {
+  const pkgRaw = fs.readFileSync(path.join(REPO_ROOT, 'package.json'), 'utf8');
+  const pkg = JSON.parse(pkgRaw);
+  assert.equal(pkg.name, '@bailicode/baili-skills');
+  assert.equal(pkg.author, '百里 (bailicode)');
+  assert.equal(pkg.repository?.url, 'git+https://github.com/bailicode/baili-skills.git');
+  assert.equal(pkg.homepage, 'https://github.com/bailicode/baili-skills#readme');
+  assert.equal(pkg.bugs?.url, 'https://github.com/bailicode/baili-skills/issues');
+  assert.deepEqual(Object.keys(pkg.bin), ['baili-skills']);
+  assert.equal(pkg.bin['baili-skills'], 'bin/baili-skills.mjs');
+  assert.equal(fs.existsSync(path.join(REPO_ROOT, pkg.bin['baili-skills'])), true);
+  assert.doesNotMatch(pkgRaw, /yezihack|bailicode-skill/i, 'package.json must not contain stale names');
+
+  const cliVersion = runCli(['--version']).trim();
+  assert.equal(cliVersion, pkg.version, 'CLI --version must match package.json version');
+
+  const license = fs.readFileSync(path.join(REPO_ROOT, 'LICENSE'), 'utf8');
+  assert.match(license, /百里 \(bailicode\)/);
+  assert.doesNotMatch(license, /yezihack|bailicode-skill/i);
+
+  for (const readmeName of ['README.md', 'README.en.md', 'README.ja.md']) {
+    const content = fs.readFileSync(path.join(REPO_ROOT, readmeName), 'utf8');
+    assert.match(content, /<h1>baili-skills<\/h1>/, `${readmeName} heading`);
+    assert.match(
+      content,
+      new RegExp(`version-v${pkg.version.replaceAll('.', '\\.')}-`),
+      `${readmeName} version badge must match package.json`,
+    );
+    assert.match(content, /skills-9%20core%20%2B%202%20optional/, `${readmeName} skills badge`);
+    assert.match(content, /https:\/\/github\.com\/bailicode\/baili-skills/, `${readmeName} github url`);
+    assert.match(content, /npx -y skills add bailicode\/baili-skills/, `${readmeName} npx skills`);
+    assert.match(
+      content,
+      /npx -y github:bailicode\/baili-skills add -a universal -g -f/,
+      `${readmeName} npx github`,
+    );
+    assert.match(content, /git clone https:\/\/github\.com\/bailicode\/baili-skills/, `${readmeName} git clone`);
+    assert.match(content, /cd baili-skills/, `${readmeName} cd dir`);
+    assert.match(content, /node bin\/baili-skills\.mjs list/, `${readmeName} local CLI`);
+    assert.match(content, /MIT © 2026 百里 \(bailicode\)/, `${readmeName} license`);
+    assert.doesNotMatch(content, /yezihack/i, `${readmeName} must not reference yezihack`);
+    assert.doesNotMatch(content, /bailicode-skill/i, `${readmeName} must not reference bailicode-skill`);
+
+    // Verify all local relative href/src/markdown targets exist
+    for (const match of content.matchAll(/(?:href|src)="(\.\/[^"#?]+)"|\]\((\.\/[^)#?]+)\)/g)) {
+      const rel = match[1] || match[2];
+      assert.equal(
+        fs.existsSync(path.resolve(REPO_ROOT, rel)),
+        true,
+        `${readmeName} broken relative link: ${rel}`,
+      );
+    }
+  }
+
+  for (const relPath of ['evals/run-eval.mjs', 'landing/data.js']) {
+    const content = fs.readFileSync(path.join(REPO_ROOT, relPath), 'utf8');
+    assert.doesNotMatch(content, /yezihack|bailicode-skill/i, `${relPath} must not contain stale names`);
+  }
+
+  const helpOut = runCli(['--help']);
+  assert.match(helpOut, /^baili-skills v/m);
+  assert.doesNotMatch(helpOut, /bailicode-skill|yezihack/i);
+
+  const listOut = runCli(['list']);
+  assert.match(listOut, /baili-skills 核心工作流/);
+  assert.doesNotMatch(listOut, /bailicode-skill|yezihack/i);
+});
+
+test('legacy bin/bailicode-skill.mjs shim remains backward-compatible with bin/baili-skills.mjs', () => {
+  const primaryVersion = runCli(['--version']).trim();
+  const legacyVersion = execFileSync(process.execPath, [LEGACY_CLI, '--version'], {
+    encoding: 'utf8',
+    cwd: REPO_ROOT,
+  }).trim();
+  assert.equal(legacyVersion, primaryVersion);
+
+  const primaryList = JSON.parse(runCli(['list', '--json']));
+  const legacyList = JSON.parse(
+    execFileSync(process.execPath, [LEGACY_CLI, 'list', '--json'], {
+      encoding: 'utf8',
+      cwd: REPO_ROOT,
+    }),
+  );
+  assert.deepEqual(legacyList, primaryList);
 });

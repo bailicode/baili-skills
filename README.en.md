@@ -1,8 +1,10 @@
 <div align="center">
 
-<h1>bailicode-skill</h1>
+<h1>baili-skills</h1>
 
-<p><strong>A beginner-friendly, full-lifecycle 9-command AI coding skill suite (<code>baili-*</code>: 8 core + 1 helper)</strong></p>
+<p><strong>AI Development Workflows, Made Simple.</strong></p>
+
+<p>A beginner-friendly, full-lifecycle 9-command AI coding skill suite (<code>baili-*</code>: 8 core + 1 helper) + 2 optional frontend extension skills</p>
 
 <p>
   <a href="./README.md">中文</a> · <strong>English</strong> · <a href="./README.ja.md">日本語</a>
@@ -10,7 +12,7 @@
 
 <p>
   <img alt="Version" src="https://img.shields.io/badge/version-v0.2.0-2563eb?style=flat-square" />
-  <img alt="Commands" src="https://img.shields.io/badge/commands-9%20baili--*%20skills-0d9488?style=flat-square" />
+  <img alt="Commands" src="https://img.shields.io/badge/skills-9%20core%20%2B%202%20optional-0d9488?style=flat-square" />
   <img alt="AI Agents" src="https://img.shields.io/badge/agents-23%2B%20supported-7c3aed?style=flat-square" />
   <img alt="Runtime" src="https://img.shields.io/badge/skills-Pure%20Markdown%20%C2%B7%20Zero%20Deps-16a34a?style=flat-square" />
   <img alt="Node" src="https://img.shields.io/badge/node-%3E%3D%2018-65a30d?style=flat-square&logo=node.js&logoColor=white" />
@@ -18,20 +20,20 @@
 </p>
 
 <p align="center">
-  <img src="./assets/workflow-en.jpg" alt="bailicode-skill AI Coding Commands Guide" width="960" />
+  <img src="./assets/workflow-en.jpg" alt="baili-skills AI Coding Commands Guide" width="960" />
 </p>
 
 </div>
 
 ---
 
-## Why bailicode-skill?
+## Why baili-skills?
 
 - **Simple & memorable**: 9 short commands (8 core + 1 helper) cover new projects, legacy onboarding, doc decluttering, mid-stream additions, bug fixes, and overnight runs — just type `/baili` whenever you forget.
 - **Local & non-invasive**: keeps just 4 plain Markdown files in `.baili/` and hooks cleanly into your existing `CLAUDE.md` or `AGENTS.md`.
 - **Adaptive guardrails & Proof-first reviews**: scales between `light` and `strict` guardrails, demands real runtime Proof (when a task or bug fix affects UI/visual output and screenshots are available, attaches a final-state screenshot proving it works or is fixed), and turns every bug fix into a permanent check.
 - **Consensus before code**: whenever the user raises a follow-up question, evaluation request, or concern, answers it first and waits for full alignment before editing code; all confirmations, choices, and next steps are numbered so you only need to reply with a digit (no copying prompts or typing commands).
-- **100% pure Markdown, zero runtime deps**: language-agnostic and works across 23+ AI coding agents out of the box.
+- **Pure Markdown, zero third-party deps**: the 9 core skills and `baili-ux` are 100% pure Markdown with zero runtime dependencies (the installer CLI and `baili-taste` scripts use zero-dep Node.js 18+); language-agnostic and works across 23+ AI coding agents out of the box.
 
 ---
 
@@ -64,39 +66,48 @@
 
 ## Installation
 
-### Option 1: Built-in zero-dependency CLI (23+ platforms including `dsh` & `workbuddy`)
+### Option 1: Recommended (Ask Your AI Agent Directly)
 
-```bash
-# List core & optional skills and detected local agent platforms
-node bin/bailicode-skill.mjs list
-
-# Install the 9 core skills globally into ~/.agents/skills/
-node bin/bailicode-skill.mjs add -a universal -g -f
-
-# Install optional extensions baili-ux / baili-taste (or use -s "*" for core + optional)
-node bin/bailicode-skill.mjs add -a universal -g -f -s baili-ux
-node bin/bailicode-skill.mjs add -a universal -g -f -s baili-taste
-node bin/bailicode-skill.mjs add -a universal -g -f -s "*"
-
-# Install to all detected platforms on this machine
-node bin/bailicode-skill.mjs add --all -g -f
-
-# Install a subset into a specific project
-node bin/bailicode-skill.mjs add -a universal -p ./my-project -s baili,baili-init,baili-dodo
-
-# Safely uninstall only bailicode-skill entries (leaves unrelated skills intact)
-node bin/bailicode-skill.mjs remove -a universal -p ./my-project
+```text
+Please install all skills from this repository: https://github.com/bailicode/baili-skills
 ```
 
 ### Option 2: via npx
 
 ```bash
-npx -y skills add yezihack/bailicode-skill
-# or
-npx @yezihack/bailicode-skill add -a universal -g -f
+npx -y skills add bailicode/baili-skills
+# or run the built-in CLI directly from GitHub (23+ platforms including dsh & workbuddy)
+npx -y github:bailicode/baili-skills add -a universal -g -f
 ```
 
-> CLI requirement: Node.js 18+ (zero third-party dependencies). Skills themselves are pure Markdown.
+### Option 3: Clone & Use the Built-in Zero-Dependency CLI (23+ platforms including `dsh` & `workbuddy`)
+
+```bash
+git clone https://github.com/bailicode/baili-skills
+cd baili-skills
+
+# List core & optional skills and detected local agent platforms
+node bin/baili-skills.mjs list
+
+# Install the 9 core skills globally into ~/.agents/skills/
+node bin/baili-skills.mjs add -a universal -g -f
+
+# Install optional extensions baili-ux / baili-taste (or use -s "*" for core + optional)
+node bin/baili-skills.mjs add -a universal -g -f -s baili-ux
+node bin/baili-skills.mjs add -a universal -g -f -s baili-taste
+node bin/baili-skills.mjs add -a universal -g -f -s "*"
+
+# Install to all detected platforms on this machine
+node bin/baili-skills.mjs add --all -g -f
+
+# Install a subset into a specific project
+node bin/baili-skills.mjs add -a universal -p ./my-project -s baili,baili-init,baili-dodo
+
+# Safely uninstall only baili-skills entries (leaves unrelated skills intact)
+node bin/baili-skills.mjs remove -a universal -p ./my-project
+```
+
+> CLI requirement: Node.js 18+ (zero third-party dependencies). Core 9 skills and `baili-ux` are pure Markdown with zero runtime deps; `baili-taste` includes zero-dependency Node.js 18+ token/audit scripts (optional Playwright for headless viewport screenshot audits).
 
 ---
 
@@ -179,8 +190,8 @@ This suite draws heavily from two outstanding open-source skill collections — 
 - **[`cursor/plugins` — `pstack/skills`](https://github.com/cursor/plugins/tree/main/pstack/skills)** (Lauren Tan / `@poteto`): inspired the "go deep first" guardrail philosophy, verification-first reviews (*Review Proof, Not Code*), turning recurring mistakes into structural checks via types/lint/tests (such as `/correct`), architecture-first tracing (`/architect`, `/how`), and the Overnight Contract workflow.
 - **[`mattpocock/skills`](https://github.com/mattpocock/skills)** (Matt Pocock): inspired one-by-one requirement grilling (`grill-me` / `grill-with-docs`), non-invasive `CLAUDE.md` / `AGENTS.md` setup (`setup-matt-pocock-skills`), domain glossaries & lightweight ADRs, thin vertical-slice task breakdown (`to-issues`), and `zoom-out` codebase maps.
 
-`bailicode-skill` distills these ideas into 9 easy-to-remember commands (8 core + 1 helper) and a single local `.baili/` directory so beginners and everyday developers can adopt them with zero friction.
+`baili-skills` distills these ideas into 9 easy-to-remember commands (8 core + 1 helper) and a single local `.baili/` directory so beginners and everyday developers can adopt them with zero friction.
 
 ## License
 
-MIT © 2026 百里 (yezihack). See [LICENSE](./LICENSE).
+MIT © 2026 百里 (bailicode). See [LICENSE](./LICENSE).

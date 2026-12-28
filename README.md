@@ -1,8 +1,10 @@
 <div align="center">
 
-<h1>bailicode-skill</h1>
+<h1>baili-skills</h1>
 
-<p><strong>百里专属开发技能套件 · 面向全流程开发、普通人也能零门槛上手的 9 命令 AI 编程工作流（8 主流程 + 1 辅助）</strong></p>
+<p><strong>AI Development Workflows, Made Simple. · 让 AI 编程有章法，让全流程开发更简单。</strong></p>
+
+<p>百里专属开发技能套件 · 面向全流程开发、普通人也能零门槛上手的 9 命令 AI 编程工作流（8 主流程 + 1 辅助）+ 2 个可选前端扩展技能</p>
 
 <p>
   <strong>中文</strong> · <a href="./README.en.md">English</a> · <a href="./README.ja.md">日本語</a>
@@ -10,7 +12,7 @@
 
 <p>
   <img alt="Version" src="https://img.shields.io/badge/version-v0.2.0-2563eb?style=flat-square" />
-  <img alt="Commands" src="https://img.shields.io/badge/commands-9%20baili--*%20skills-0d9488?style=flat-square" />
+  <img alt="Commands" src="https://img.shields.io/badge/skills-9%20core%20%2B%202%20optional-0d9488?style=flat-square" />
   <img alt="AI Agents" src="https://img.shields.io/badge/agents-23%2B%20supported-7c3aed?style=flat-square" />
   <img alt="Runtime" src="https://img.shields.io/badge/skills-Pure%20Markdown%20%C2%B7%20Zero%20Deps-16a34a?style=flat-square" />
   <img alt="Node" src="https://img.shields.io/badge/node-%3E%3D%2018-65a30d?style=flat-square&logo=node.js&logoColor=white" />
@@ -18,20 +20,20 @@
 </p>
 
 <p align="center">
-  <img src="./assets/workflow-zh.jpg" alt="bailicode-skill AI 编程命令导航图" width="960" />
+  <img src="./assets/workflow-zh.jpg" alt="baili-skills AI 编程命令导航图" width="960" />
 </p>
 
 </div>
 
 ---
 
-## 为什么用 bailicode-skill？
+## 为什么用 baili-skills？
 
 - **极简好记**：9 个短命令（8 主流程 + 1 辅助）覆盖新项目、老项目二开、文档去噪、中途插单、修 Bug 与过夜连跑，忘了命令直接敲 `/baili`。
 - **纯本地零侵入**：只在项目根目录维护 `.baili/` 4 个 Markdown 文件，自动无侵入挂载到 `CLAUDE.md` / `AGENTS.md`。
 - **护栏 + 看 Proof 验收**：按项目体量自适应 `light` / `strict` 护栏，交付真实运行 Proof（完成任务或修复问题后，凡涉及 UI/可视化且环境具备截图能力，优先附最终态截图证明已生效/已修复），修 Bug 必留防复发永久检查。
 - **共识优先不动代码**：用户在回复中提出追问、选型评估或疑虑时，优先直接回答并达成完全一致共识后再执行代码改动；所有确认、选型与下一步均以数字序号呈现，回复数字即可拍板（无需复制文字或手敲命令）。
-- **100% 纯 Markdown、零运行依赖**：不绑定编程语言，支持 23+ 主流 AI Coding Agent，装完即用。
+- **纯 Markdown、零三方依赖**：核心 9 技能与 `baili-ux` 100% 纯 Markdown、零运行依赖（`baili-taste` 与安装 CLI 仅使用零依赖 Node.js 18+），不绑定编程语言，支持 23+ 主流 AI Coding Agent，装完即用。
 
 ---
 
@@ -64,51 +66,48 @@
 
 ## 一键安装
 
-### 方式 1: 推荐安装
+### 方式 1：推荐安装（自然语言直接交给 AI Agent）
 
-```sh
-请安装这个仓库所有的 skill：https://github.com/yezihack/bailicode-skill
+```text
+请安装这个仓库所有的 skill：https://github.com/bailicode/baili-skills
 ```
 
 ### 方式 2：通过 npx 安装
 
 ```bash
-npx -y skills add yezihack/bailicode-skill
-# 或
-npx @yezihack/bailicode-skill add -a universal -g -f
+npx -y skills add bailicode/baili-skills
+# 或直接运行本仓库自带 CLI（覆盖 23+ 平台，含 dsh / workbuddy）
+npx -y github:bailicode/baili-skills add -a universal -g -f
 ```
 
-### 方式 3：使用本仓库自带 CLI（覆盖 23+ 平台，含 `dsh` / `workbuddy`）
+### 方式 3：克隆仓库后使用自带 CLI（覆盖 23+ 平台，含 `dsh` / `workbuddy`）
 
 ```bash
-git clone https://github.com/yezihack/bailicode-skill
-
-cd bailicode-skill
+git clone https://github.com/bailicode/baili-skills
+cd baili-skills
 
 # 预览本机检测到的平台与安装路径
-node bin/bailicode-skill.mjs list
+node bin/baili-skills.mjs list
 
 # 安装核心 9 个技能到通用全局目录 (~/.agents/skills/)
-node bin/bailicode-skill.mjs add -a universal -g -f
+node bin/baili-skills.mjs add -a universal -g -f
 
 # 按需安装可选扩展技能 baili-ux / baili-taste（或用 -s "*" 安装核心 + 扩展全部）
-node bin/bailicode-skill.mjs add -a universal -g -f -s baili-ux
-node bin/bailicode-skill.mjs add -a universal -g -f -s baili-taste
-node bin/bailicode-skill.mjs add -a universal -g -f -s "*"
+node bin/baili-skills.mjs add -a universal -g -f -s baili-ux
+node bin/baili-skills.mjs add -a universal -g -f -s baili-taste
+node bin/baili-skills.mjs add -a universal -g -f -s "*"
 
 # 安装到本机检测到的所有 Agent 平台
-node bin/bailicode-skill.mjs add --all -g -f
+node bin/baili-skills.mjs add --all -g -f
 
 # 仅安装部分技能到某个项目
-node bin/bailicode-skill.mjs add -a universal -p ./my-project -s baili,baili-init,baili-dodo
+node bin/baili-skills.mjs add -a universal -p ./my-project -s baili,baili-init,baili-dodo
 
 # 安全卸载套件（不会误删其他无关技能）
-node bin/bailicode-skill.mjs remove -a universal -p ./my-project
+node bin/baili-skills.mjs remove -a universal -p ./my-project
 ```
 
-
-
-> CLI 环境要求：Node.js 18+（零第三方依赖）。技能本体为纯 Markdown，无任何运行依赖。
+> CLI 环境要求：Node.js 18+（零第三方依赖）。核心 9 技能与 `baili-ux` 为纯 Markdown、无运行依赖；`baili-taste` 附带零依赖 Node.js 18+ 配色/审计脚本（无头浏览器截图门禁需本机可选 Playwright）。
 
 ---
 
@@ -191,8 +190,8 @@ npm run skills:list # 查看技能与本机 Agent 平台检测情况
 - **[`cursor/plugins` — `pstack/skills`](https://github.com/cursor/plugins/tree/main/pstack/skills)**（Lauren Tan / `@poteto`）：借鉴了其“先深后快”的工程护栏思想、验证优先（Review Proof, Not Code）、将反复犯错沉淀为类型 / Lint / 测试等结构性护栏（如 `/correct`）、架构先行（`/architect`、`/how`）以及过夜契约（Overnight Contract）实践。
 - **[`mattpocock/skills`](https://github.com/mattpocock/skills)**（Matt Pocock）：借鉴了逐题需求拷问澄清（`grill-me` / `grill-with-docs`）、无侵入 `CLAUDE.md` / `AGENTS.md` 接入方式（`setup-matt-pocock-skills`）、领域术语词典与轻量 ADR、纵向切片任务拆解（`to-issues`）以及老项目鸟瞰梳理（`zoom-out`）。
 
-`bailicode-skill` 将上述实践提炼收口为 9 个好记的短命令（8 主流程 + 1 辅助）与统一的本地 `.baili/` 目录，让普通开发者和新手也能零门槛用上这套工程化工作流。
+`baili-skills` 将上述实践提炼收口为 9 个好记的短命令（8 主流程 + 1 辅助）与统一的本地 `.baili/` 目录，让普通开发者和新手也能零门槛用上这套工程化工作流。
 
 ## License
 
-MIT © 2026 百里 (yezihack). 详见 [LICENSE](./LICENSE)。
+MIT © 2026 百里 (bailicode). 详见 [LICENSE](./LICENSE)。

@@ -1,4 +1,4 @@
-// Verified repository data mirroring bin/bailicode-skill.mjs, README.md, and skills/*/SKILL.md
+// Verified repository data mirroring bin/baili-skills.mjs, README.md, and skills/*/SKILL.md
 
 export const REPO_INFO = {
   name: 'baili-skills',
@@ -10,7 +10,7 @@ export const REPO_INFO = {
   githubUrl: 'https://github.com/bailicode/baili-skills',
   npxSkillsCmd: 'npx -y skills add bailicode/baili-skills',
   npxGitHubBase: 'npx -y github:bailicode/baili-skills',
-  localCliBase: 'node bin/bailicode-skill.mjs',
+  localCliBase: 'node bin/baili-skills.mjs',
   cloneCmd: 'git clone https://github.com/bailicode/baili-skills && cd baili-skills',
   naturalPrompts: [
     {
@@ -528,7 +528,7 @@ export const UX_TIERS = [
   { key: 'm1', label: '1 个月前', range: '30 天+', hint: '默认折叠减轻视觉压迫，点击展开复盘。' },
 ];
 
-// All 23 agent platforms verbatim from bin/bailicode-skill.mjs
+// All 23 agent platforms verbatim from bin/baili-skills.mjs
 export const AGENTS = [
   { id: 'universal', name: 'Universal (.agents)', project: '.agents/skills', global: '~/.agents/skills' },
   { id: 'claude-code', name: 'Claude Code', project: '.claude/skills', global: '~/.claude/skills' },

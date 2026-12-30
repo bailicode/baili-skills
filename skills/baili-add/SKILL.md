@@ -54,6 +54,7 @@ description: >-
 1. `.baili/TODO.md`：只追加/标注依赖，**绝不删除或重排已完成 `[x]` 与现有任务编号**。
 2. `.baili/DECISIONS.md`：追加一条「插单变更」记录（影响面 + 插单方式 + 与既有决策冲突时的取舍）。
 3. `.baili/PROJECT.md`：若引入了新核心概念或移除了某条“明确不做”，同步更新术语词典/范围。
+4. 若为 Git 仓库且 `/baili` 全局铁律「自动本地提交 Opt-in」开关已开启，对本次插单档案改动做 1 次本地 `git add <本次安全路径>` + `git commit -m "docs(baili): 追加插单 T<N> 与影响面决策"`（Conventional Commits 1.0.0 格式）并记入 `.baili/DECISIONS.md` 台账（默认关闭，严禁 `git add -A` / `git push`）。
 
 ### 6. 下一步引导（若第 4 步选了“仅写入暂不开工”）
 

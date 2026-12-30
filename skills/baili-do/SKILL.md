@@ -48,6 +48,7 @@ description: >-
 1. `.baili/TODO.md`：将本切片改为 `[x]`。
 2. `.baili/MAP.md`：如果新增或变更了目录、入口、命令或用户视角验证路径（Feature Map），顺手同步刷新。
 3. `.baili/DECISIONS.md`：若过程中做了关键实现假设或补了永久护栏，简洁追加记录。
+4. **本地自动提交（Opt-in，遵循 `/baili` 全局铁律第 5 条）**：若为 Git 仓库，在 Proof 与档案回写后，先排查 `.env*`/密钥/临时截图，再对本 `[x]` 切片做 1 次本地原子 `git add <本次安全路径>` + `git commit -m "feat(<代码区段名词>): <切片用户可见行为>"`（message 遵循 Conventional Commits 1.0.0：新增功能必用 `feat`，其余按实际性质选 `fix`/`test`/`docs`/`chore` 等；`T<N>` 写进 body 或 `Refs: T<N>` footer，不充当 scope），并在 `.baili/DECISIONS.md` 追加含 hash 的「本地自动提交」台账（开关未定则先数字快选协商；默认关闭，严禁 `git add -A` / `git push`）。
 
 ### 5. 交付「30 秒主厨验收简报」并暂停
 

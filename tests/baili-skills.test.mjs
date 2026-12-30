@@ -362,7 +362,7 @@ test('repository metadata, READMEs, LICENSE, and CLI output consistently referen
     }
   }
 
-  for (const relPath of ['evals/run-eval.mjs', 'landing/data.js']) {
+  for (const relPath of ['evals/run-eval.mjs', 'landing/landing.config.json', 'landing/site.config.js']) {
     const content = fs.readFileSync(path.join(REPO_ROOT, relPath), 'utf8');
     assert.doesNotMatch(content, /yezihack|bailicode-skill/i, `${relPath} must not contain stale names`);
   }

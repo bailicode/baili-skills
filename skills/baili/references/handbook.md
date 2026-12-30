@@ -92,3 +92,4 @@
      回复数字即可（如需调整，直接说修改点）。
      ```
 4. **可截图必附截图 Proof**：每完成一个任务或修复一个问题，凡结果可视觉验证（Web/H5、桌面 GUI、移动端/模拟器、图表/HTML 报告/Canvas 等）且当前环境具备截图能力，**必须在最后一次代码改动定稿后重新运行并截取真实运行态截图**，直观证明功能已生效或问题已修复（修 Bug 须覆盖原复现路径）。临时截图优先存 Agent 产物目录或系统临时目录，避免污染项目 Git；纯后端/CLI 或无截图能力时明确写清原因，改用真实输出/断言/接口返回值替代，绝不口头宣称或伪造。
+5. **自动本地提交 Opt-in（全命令生效）**：Git 仓库中默认不自动提交；首次须数字快选协商，用户同意后无论调用哪个命令，每次修复问题或完成切片收口且 Proof/护栏全绿时，统一按 [auto-commit.md](./auto-commit.md) 执行本地 `git add`（仅本次安全路径）+ `git commit`（message 遵循 [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/)：`<type>[scope]: <description>`，修 Bug 必用 `fix`、新增功能必用 `feat`）并记入 `.baili/DECISIONS.md` 台账；绝不 `git push` / `git tag`，随时可一句话关闭。

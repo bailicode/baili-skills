@@ -48,11 +48,11 @@ description: >-
 
 - 若存在新增目录、入口或命令，统一刷新 `.baili/MAP.md`。
 - 确认 `.baili/TODO.md` 中每条任务状态准确（`[x]` / `[!]` / `[ ]`）。
-- 默认不自动 `git commit`、**绝不自动 `git push`**，留给用户次日查看晨报后用 `/baili-done` 拍板；仅当用户在开跑前明确开启“每切片完成做一次本地原子提交（不推送）”时，才按单切片提交以便次日精确回滚。
+- 遵循 `/baili` 全局铁律第 5 条「自动本地提交 Opt-in」：默认不自动 `git commit`、**绝不自动 `git push`**，留给用户次日查看晨报后用 `/baili-done` 拍板；仅当全局开关已开启（或用户开跑前明确同意“每切片完成做一次本地原子提交，不推送”）时，才在每 `[x]` 切片 Proof 与护栏落盘后，排查 `.env*`/密钥/临时截图，做 1 次本地原子 `git add <本次安全路径>` + `git commit`（message 遵循 Conventional Commits 1.0.0 `<type>[scope]: <description>`，按切片实际性质选 `feat`/`fix`/`test`/`docs`/`chore`，`T<N>` 写 body 或 `Refs:` footer；严禁 `git add -A`），并记入 `.baili/DECISIONS.md` 台账，便于次日精确回滚。
 
 ### 5. 交付「次日主厨晨报」（隐藏噪音，只交干货）
 
-按 [references/overnight-contract.md](./references/overnight-contract.md) 模板输出 1 页紧凑晨报（任务总览表 + 门禁与实测/截图 Proof 汇总 + 过夜自动拍板摘要 + 新增护栏与需人类处理的阻塞项），文末必须以数字序号列出「下一步快选」，让用户次日只需回复数字即可继续。
+按 [references/overnight-contract.md](./references/overnight-contract.md) 模板输出 1 页紧凑晨报（任务总览表 + 门禁与实测/截图 Proof 汇总 + 过夜自动拍板摘要 + 新增护栏与需人类处理的阻塞项 + 已开启时的本地 commit hash 清单），文末必须以数字序号列出「下一步快选」，让用户次日只需回复数字即可继续。
 
 ## 参考资料
 

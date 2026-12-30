@@ -118,9 +118,9 @@ Ignore `_archive/docs-YYYYMMDD/` during normal coding, planning, and search; it 
 
 ```text
 请确认文档与规则处置方案（回复数字即可；局部调整可用 #序号，如「1，但保留 #4」）：
-1. 按全部推荐方案执行（合并 B + 归档 C + 删除 D + 追加 AI ignore 隔离）(推荐)
-2. 保守模式：B 组合并，旧副本与 C/D 全部转移归档（0 删除）+ 追加 AI ignore 隔离
-3. 仅合并收口冲突规则（B 组），暂不动其他文档
+1. 按全部推荐方案执行（合并 B + 归档 C + 删除 D + 追加 AI ignore 隔离 + 按需新增/补齐 .gitignore）(推荐)
+2. 保守模式：B 组合并，旧副本与 C/D 全部转移归档（0 删除）+ 追加 AI ignore 隔离 + 按需新增/补齐 .gitignore
+3. 仅合并收口冲突规则（B 组），暂不动其他文档与 .gitignore
 4. 取消本次清理，不做任何改动
 ```
 
@@ -133,5 +133,66 @@ Ignore `_archive/docs-YYYYMMDD/` during normal coding, planning, and search; it 
 - 转移归档：<M> 个 → `<归档目录>`（含 `ARCHIVE_MANIFEST.md`）
 - 清理删除：<N> 个（均为用户确认项）
 - AI 隔离：<未启用 / 已追加 ignore 文件与主入口声明>
-- 代码零触碰核验：`git status --short` 确认 0 个业务代码与运行配置文件被改动或删除
+- .gitignore：<无需新增 / 新建 / 增量追加 <X> 条规则>（已追踪敏感文件提示：<无 / 路径清单>）
+- 代码零触碰核验：`git status --short` 确认 0 个业务代码与运行配置文件被改动或删除（仅 .gitignore 为用户确认的新增/增量配置文件）
 ```
+
+## 六、清理后 `.gitignore` 体检与敏感/无关文件忽略
+
+> 本环在清理执行完成后进行，同样遵循「先确认、后写盘」；`.gitignore` 是唯一允许新建或增量追加的配置文件，严禁覆盖原内容或改动其他配置。
+
+### 1. 是否需要新增的判定
+
+| 现状 | 处置 |
+| :--- | :--- |
+| 无 `.gitignore`，工作区存在敏感文件或本地产物 | 新建最小 `.gitignore`，只含本项目实际命中的规则 |
+| 已有 `.gitignore`，但缺少部分敏感/本地产物规则 | 按原有分节风格最小增量追加，跳过已存在规则，不删改原条目 |
+| 无 `.gitignore`，且工作区无应忽略文件 | 明确回报「无需新增」，不创建空文件 |
+| 敏感文件已被 Git 追踪 | `.gitignore` 对其无效；单独提示用户决定是否 `git rm --cached`，本 skill 不自动操作暂存区 |
+
+### 2. 建议忽略清单（按实际命中项挑选，不整包套用）
+
+```text
+# Secrets & local env
+.env
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+
+# Local credentials & AI tool local state
+.claude/settings.local.json
+.cursor/rules/*.local.*
+CLAUDE.local.md
+
+# OS & editors
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+
+# Logs & temp
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.orig
+
+# Local artifacts & archive
+node_modules/
+coverage/
+_archive/docs-YYYYMMDD/
+```
+
+### 3. 红线
+
+- 绝不忽略业务源码、测试、依赖/构建配置、`.env.example` / `.env.template`、被引用文档与任何已被 Git 追踪的项目文件。
+- 不使用过宽通配（如 `*.json`、`*.md`、`secrets*`）误伤项目必需文件；只追加当前项目确有其文件或有明确高风险的模式。
+- 若新增/追加后 `git status --short` 出现预期外的文件消失，立即回滚本次 `.gitignore` 改动并重新核对规则。

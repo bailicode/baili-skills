@@ -49,7 +49,9 @@ description: >-
 - **无侵入挂载规则**：
   - 已有 `CLAUDE.md` → 原地更新/追加 `## Baili Workflow` 块（不另建 `AGENTS.md`）；
   - 否则已有 `AGENTS.md` → 原地更新/追加；
-  - 两者皆无 → 新建精简 `AGENTS.md`（< 30 行）。
+  - 两者皆无 → 新建精简 `AGENTS.md`（< 30 行）；
+  - 挂载块须含 `自动本地提交：关闭` 状态行；若原块已有此行，**原样保留用户的「开启」/「关闭」状态**。
+- 若为 Git 仓库且 `/baili` 全局铁律「自动本地提交 Opt-in」开关已开启，对本次建档改动做 1 次本地 `git add <本次安全路径>` + `git commit -m "docs(baili): 生成二开结构地图与护栏基线"`（Conventional Commits 1.0.0 格式）并记入 `.baili/DECISIONS.md` 台账（默认关闭，严禁 `git add -A` / `git push`）。
 
 ### 4. 下一步引导（数字快选）
 

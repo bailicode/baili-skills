@@ -56,7 +56,8 @@ description: >-
 
 ### 6. 安全 Git 收尾询问（铁律：未经明确确认禁止提交/推送）
 
-- 第 5 步 `.gitignore` 处理完成后，若为 Git 仓库，只读执行 `git status --short` 与 `git diff --stat`。
+- 第 5 步 `.gitignore` 处理完成后，若为 Git 仓库，只读执行 `git status --short`、`git diff --stat` 与 `git log -n 10 --oneline`。
+- 若 `/baili` 全局铁律「自动本地提交 Opt-in」开关已开启，先汇总本阶段已产生的本地 commit hash 附入交接摘要；仅对尚未提交的残余改动按下方安全清单排查后补 1 次本地 `git add <本次安全路径>` + `git commit`（message 遵循 Conventional Commits 1.0.0 `<type>[scope]: <description>`，按残余改动实际性质选 `feat`/`fix`/`docs`/`chore` 等），并记入 `.baili/DECISIONS.md` 台账（严禁 `git add -A`），**`git push` / `tag` 仍必须逐次明确确认**。
 - 检查是否误包含 `.env`、真实密钥、临时产物、未清理的临时验证截图或超大二进制。
 - 给出建议的 commit message，以数字序号请用户拍板（**提示回复数字即可**，无需复制命令）：
   1. 仅收尾验收，暂不提交

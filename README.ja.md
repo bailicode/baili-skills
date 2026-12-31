@@ -18,15 +18,6 @@
   <img src="./assets/workflow-ja.jpg" alt="baili-skills AI 開発コマンドガイド" width="960" />
 </p>
 
-<p align="center">
-  <video controls width="960" preload="metadata">
-    <source src="./assets/baili-skills-promo.mp4" type="video/mp4" />
-  </video>
-</p>
-
-<p align="center">
-  ▶ <a href="./assets/baili-skills-promo.mp4">baili-skills 15 秒プロモ動画を見る / ダウンロード</a>
-</p>
 
 ---
 

@@ -6,8 +6,8 @@
 
   <defs>
     <linearGradient id="bs-logo-bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#1C252B"/>
-      <stop offset="100%" stop-color="#11181C"/>
+      <stop offset="0%" stop-color="#23262E"/>
+      <stop offset="100%" stop-color="#14161B"/>
     </linearGradient>
     <radialGradient id="bs-glow" cx="84%" cy="50%" r="40%">
       <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.11"/>
@@ -23,11 +23,13 @@
   <g transform="translate(64 0)">
     <g transform="translate(0 66) scale(0.25)">
       <rect x="0" y="0" width="160" height="160" rx="36" fill="url(#bs-logo-bg)"/>
-      <rect x="1.5" y="1.5" width="157" height="157" rx="34.5" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="3"/>
-      <text x="78" y="119" text-anchor="middle" font-size="96" font-weight="700"
-            font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', sans-serif"
-            fill="#F5F6F8">B</text>
-      <circle cx="126" cy="36" r="9" fill="#2DD4BF"/>
+      <rect x="1" y="1" width="158" height="158" rx="35" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="1.5"/>
+      <g transform="translate(80 80) scale(0.78) translate(-80 -80)">
+        <g transform="translate(20 0) skewX(-9)">
+          <path fill="none" stroke="#F5F3EE" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" d="M 45 126 L 45 34 C 108 34 108 78 45 78 C 118 78 118 126 45 126"/>
+        </g>
+        <circle cx="118" cy="44" r="7" fill="#E06D4F"/>
+      </g>
     </g>
     <text x="56" y="98" fill="#F3F4F6" font-size="36" font-weight="800" letter-spacing="-0.6"
           font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', sans-serif">baili-skills</text>

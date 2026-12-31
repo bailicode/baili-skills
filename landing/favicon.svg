@@ -1,5 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="logo">
-  <rect x="2" y="2" width="60" height="60" rx="14" fill="#11181c"/>
-  <rect x="10" y="10" width="44" height="44" rx="9" fill="none" stroke="#f7f8f6" stroke-opacity=".35" stroke-width="1.5"/>
-  <text x="32" y="43" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" font-weight="700" fill="#f7f8f6">B</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="baili-skills">
+  <title>baili-skills · 一笔递进</title>
+  <defs>
+    <linearGradient id="bl-bg-a-29" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#23262E"/>
+      <stop offset="100%" stop-color="#14161B"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="160" height="160" rx="36" fill="url(#bl-bg-a-29)"/>
+  <rect x="1" y="1" width="158" height="158" rx="35" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="1.5"/>
+  <g transform="translate(80 80) scale(0.78) translate(-80 -80)">
+    <g transform="translate(20 0) skewX(-9)">
+      <path fill="none" stroke="#F5F3EE" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" d="M 45 126 L 45 34 C 108 34 108 78 45 78 C 118 78 118 126 45 126"/>
+    </g>
+    <circle cx="118" cy="44" r="7" fill="#E06D4F"/>
+  </g>
 </svg>

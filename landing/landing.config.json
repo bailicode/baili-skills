@@ -36,7 +36,7 @@
     "favicon": ""
   },
   "hero": {
-    "promise": "把立项、开发、修 Bug 到验收串成一条有章法的路。纯 Markdown、零依赖，复制一句话发给 AI 就能开始。",
+    "promise": "让AI编程有章法，让全流程开发更简单",
     "subtitle": "AI Development Workflows, Made Simple.",
     "lead": "百里专属开发技能套件 · 9 命令 AI 编程工作流（8 主流程 + 1 辅助）+ 2 个可选前端扩展技能",
     "highlights": [
@@ -352,7 +352,7 @@
     "en": {
       "baili-skills · 让 AI 编程有章法，让全流程开发更简单": "baili-skills · AI Development Workflows, Made Simple",
       "纯 Markdown、零运行依赖的 9 命令 AI 编程工作流套件与 2 个可选前端扩展技能，支持 23+ 主流 AI Coding Agent。": "A 9-command AI coding workflow suite in pure Markdown with zero runtime dependencies, plus 2 optional frontend extension skills, supporting 23+ mainstream AI coding agents.",
-      "把立项、开发、修 Bug 到验收串成一条有章法的路。纯 Markdown、零依赖，复制一句话发给 AI 就能开始。": "Turns ideation, development, bug fixing and sign-off into one structured path. Pure Markdown, zero dependencies — copy one sentence to AI and start.",
+      "让AI编程有章法，让全流程开发更简单": "Structured AI Coding, Simpler Full-Lifecycle Development.",
       "百里专属开发技能套件 · 9 命令 AI 编程工作流（8 主流程 + 1 辅助）+ 2 个可选前端扩展技能": "Baili's personal development skill suite · 9-command AI coding workflow (8 core + 1 helper) + 2 optional frontend extensions",
       "复制安装口令": "Copy install prompt",
       "两步上手 ↓": "Two-step quickstart ↓",
@@ -457,7 +457,7 @@
     "ja": {
       "baili-skills · 让 AI 编程有章法，让全流程开发更简单": "baili-skills · AI 開発に秩序を、全流程をシンプルに",
       "纯 Markdown、零运行依赖的 9 命令 AI 编程工作流套件与 2 个可选前端扩展技能，支持 23+ 主流 AI Coding Agent。": "純 Markdown・実行時依存ゼロの 9 コマンド AI コーディングワークフロー套件と 2 つの任意フロントエンド拡張スキル。23 以上の主要 AI コーディングエージェントに対応。",
-      "把立项、开发、修 Bug 到验收串成一条有章法的路。纯 Markdown、零依赖，复制一句话发给 AI 就能开始。": "企画・開発・バグ修正・検証を秩序ある一本の道に。純 Markdown・依存ゼロ、一言を AI に送るだけで始められます。",
+      "让AI编程有章法，让全流程开发更简单": "AI コーディングに秩序を、全工程の開発をシンプルに",
       "百里专属开发技能套件 · 9 命令 AI 编程工作流（8 主流程 + 1 辅助）+ 2 个可选前端扩展技能": "百里専用の開発スキル套件 · 9 コマンド AI コーディングワークフロー（8 本流 + 1 補助）+ 2 つの任意フロントエンド拡張",
       "复制安装口令": "インストール用プロンプトをコピー",
       "两步上手 ↓": "2 ステップで始める ↓",

@@ -27,6 +27,7 @@
     "node": ">=18"
   },
   "scripts": {
+    "dev": "node landing/dev.mjs",
     "validate": "node bin/baili-skills.mjs validate",
     "evals:check": "node evals/run-eval.mjs verify-schema",
     "evals:list": "node evals/run-eval.mjs list",

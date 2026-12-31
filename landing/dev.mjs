@@ -4,7 +4,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
-const host = process.env.HOST || '127.0.0.1';
+const host = process.env.HOST || 'localhost';
+const hosts = host === 'localhost' ? ['127.0.0.1', '::1'] : [host];
 
 function parsePort(argv, envPort) {
   const args = argv.slice(2);
@@ -50,7 +51,7 @@ const MIME = {
   '.md': 'text/markdown; charset=utf-8'
 };
 
-const server = http.createServer(async (req, res) => {
+const handler = async (req, res) => {
   try {
     const url = new URL(req.url || '/', `http://${host}:${port}`);
     let pathname;
@@ -89,35 +90,64 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end(`Internal Server Error: ${err.message}`);
   }
-});
+};
 
-function start(candidate) {
-  const onListening = () => {
-    server.removeListener('error', onStartError);
-    server.on('error', (err) => {
-      console.error(err.message);
-      process.exit(1);
+const servers = [];
+
+function listenOn(candidate, index) {
+  if (index >= hosts.length) return Promise.resolve(servers[0].address().port);
+  const address = hosts[index];
+  const server = http.createServer(handler);
+  return new Promise((resolve, reject) => {
+    const onError = (err) => {
+      server.close();
+      if (address === '::1' && servers.length > 0 &&
+          (err.code === 'EAFNOSUPPORT' || err.code === 'EADDRNOTAVAIL')) {
+        listenOn(candidate, index + 1).then(resolve, reject);
+        return;
+      }
+      reject(err);
+    };
+    server.once('error', onError);
+    server.listen(candidate, address, () => {
+      server.removeListener('error', onError);
+      server.on('error', (err) => {
+        console.error(err.message);
+        process.exit(1);
+      });
+      servers.push(server);
+      listenOn(candidate, index + 1).then(resolve, reject);
     });
-    port = server.address().port;
+  });
+}
+
+async function start(candidate) {
+  servers.length = 0;
+  try {
+    port = await listenOn(candidate, 0);
     console.log(`Landing dev server running at http://localhost:${port}/`);
-  };
-  const onStartError = (err) => {
-    server.removeListener('listening', onListening);
+  } catch (err) {
+    for (const server of servers) server.close();
+    servers.length = 0;
     if (err.code === 'EADDRINUSE') {
       if (candidate >= 65535) {
         console.error('No available port found.');
         process.exit(1);
       }
       console.log(`Port ${candidate} is in use, trying ${candidate + 1}...`);
-      start(candidate + 1);
+      await start(candidate + 1);
       return;
     }
     console.error(err.message);
     process.exit(1);
-  };
-  server.once('error', onStartError);
-  server.once('listening', onListening);
-  server.listen(candidate, host);
+  }
+}
+
+for (const signal of ['SIGINT', 'SIGTERM']) {
+  process.on(signal, () => {
+    for (const server of servers) server.close();
+    process.exit(0);
+  });
 }
 
 start(port);

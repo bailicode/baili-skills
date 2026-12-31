@@ -191,6 +191,7 @@ export const SITE = {
     {
       "id": "scenarios",
       "navLabel": "场景卡",
+      "nav": false,
       "kind": "steps",
       "title": "5 张复制即用场景卡",
       "lead": "挑一个场景，直接把命令发给 AI。",
@@ -220,6 +221,7 @@ export const SITE = {
     {
       "id": "archive",
       "navLabel": "本地档案",
+      "nav": false,
       "kind": "cards",
       "title": "项目里只留 4 个本地 Markdown 文件",
       "lead": "不侵入既有规范：已有 CLAUDE.md 只更新 CLAUDE.md，已有 AGENTS.md 只更新 AGENTS.md，两者皆无才新建精简 AGENTS.md。",
@@ -326,6 +328,7 @@ export const SITE = {
     {
       "id": "specs",
       "navLabel": "规格与致谢",
+      "nav": false,
       "kind": "specs",
       "title": "v0.2.0 · MIT · 零第三方依赖",
       "lead": "设计借鉴 pstack/skills 与 mattpocock/skills，提炼收口为 9 个短命令与统一的 .baili/ 目录。",

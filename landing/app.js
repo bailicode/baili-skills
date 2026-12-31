@@ -168,7 +168,8 @@ function renderNav() {
   const rail = document.getElementById('section-rail');
   const sections = SITE.sections || [];
 
-  if (nav) nav.replaceChildren(...sections.map((s) => el('a', { href: `#${s.id}`, text: t(s.navLabel || s.title) })));
+  const navSections = sections.filter((s) => s.nav !== false);
+  if (nav) nav.replaceChildren(...navSections.map((s) => el('a', { href: `#${s.id}`, text: t(s.navLabel || s.title) })));
   if (rail) rail.replaceChildren(...sections.map((s) => el('a', {
     href: `#${s.id}`, 'data-section': s.id,
     'aria-label': t(s.navLabel || s.title)
